@@ -1,61 +1,83 @@
 unique_name: fact_departure_impact
 object_type: dataset
 label: fact_departure_impact
-description: 'One row per client affected by an advisor departure (query dataset): investable assets at the month-end before
-  the departure vs at the latest snapshot.'
+description: >-
+  One row per client affected by an advisor departure (query dataset):
+  investable assets at the month-end before the departure vs at the latest
+  snapshot.
+columns:
+  - name: client_id
+    data_type: long
+  - name: departed_advisor_id
+    data_type: long
+  - name: departure_date_key
+    data_type: long
+  - name: branch_id
+    data_type: long
+  - name: aum_at_departure
+    data_type: decimal(18,2)
+  - name: aum_current
+    data_type: decimal(18,2)
 connection_id: Connection - Wealth Growth
-sql: |
+dialects:
+  - dialect: DatabricksSQL
+    sql: >
+      WITH dep AS (
+        SELECT advisor_id,
+               CAST(date_format(departure_date, 'yyyyMMdd') AS BIGINT) AS departure_date_key,
+               CAST(date_format(last_day(add_months(departure_date, -1)), 'yyyyMMdd') AS BIGINT) AS base_key
+        FROM se_library.bank_wealth.dim_advisor WHERE departure_date IS NOT NULL
+      ),
+
+      aff AS (
+        SELECT DISTINCT a.client_id, dep.advisor_id AS departed_advisor_id, dep.departure_date_key, dep.base_key
+        FROM se_library.bank_wealth.fact_advisor_assignment a
+        JOIN dep ON dep.advisor_id = a.advisor_id
+        WHERE a.end_reason = 'Advisor Departed'
+      ),
+
+      latest AS (SELECT MAX(snapshot_date_key) AS k FROM
+      se_library.bank_wealth.fact_client_month)
+
+      SELECT aff.client_id, aff.departed_advisor_id, aff.departure_date_key,
+      b.branch_id,
+             b.investable_assets AS aum_at_departure, n.investable_assets AS aum_current
+      FROM aff
+
+      JOIN se_library.bank_wealth.fact_client_month b ON b.client_id =
+      aff.client_id AND b.snapshot_date_key = aff.base_key
+
+      CROSS JOIN latest
+
+      JOIN se_library.bank_wealth.fact_client_month n ON n.client_id =
+      aff.client_id AND n.snapshot_date_key = latest.k
+sql: >
   WITH dep AS (
     SELECT advisor_id,
            CAST(date_format(departure_date, 'yyyyMMdd') AS BIGINT) AS departure_date_key,
            CAST(date_format(last_day(add_months(departure_date, -1)), 'yyyyMMdd') AS BIGINT) AS base_key
     FROM se_library.wealth_growth.dim_advisor WHERE departure_date IS NOT NULL
   ),
+
   aff AS (
     SELECT DISTINCT a.client_id, dep.advisor_id AS departed_advisor_id, dep.departure_date_key, dep.base_key
     FROM se_library.wealth_growth.fact_advisor_assignment a
     JOIN dep ON dep.advisor_id = a.advisor_id
     WHERE a.end_reason = 'Advisor Departed'
   ),
-  latest AS (SELECT MAX(snapshot_date_key) AS k FROM se_library.wealth_growth.fact_client_month)
-  SELECT aff.client_id, aff.departed_advisor_id, aff.departure_date_key, b.branch_id,
+
+  latest AS (SELECT MAX(snapshot_date_key) AS k FROM
+  se_library.wealth_growth.fact_client_month)
+
+  SELECT aff.client_id, aff.departed_advisor_id, aff.departure_date_key,
+  b.branch_id,
          b.investable_assets AS aum_at_departure, n.investable_assets AS aum_current
   FROM aff
-  JOIN se_library.wealth_growth.fact_client_month b ON b.client_id = aff.client_id AND b.snapshot_date_key = aff.base_key
+
+  JOIN se_library.wealth_growth.fact_client_month b ON b.client_id =
+  aff.client_id AND b.snapshot_date_key = aff.base_key
+
   CROSS JOIN latest
-  JOIN se_library.wealth_growth.fact_client_month n ON n.client_id = aff.client_id AND n.snapshot_date_key = latest.k
-dialects:
-- dialect: DatabricksSQL
-  sql: |
-    WITH dep AS (
-      SELECT advisor_id,
-             CAST(date_format(departure_date, 'yyyyMMdd') AS BIGINT) AS departure_date_key,
-             CAST(date_format(last_day(add_months(departure_date, -1)), 'yyyyMMdd') AS BIGINT) AS base_key
-      FROM se_library.wealth_growth.dim_advisor WHERE departure_date IS NOT NULL
-    ),
-    aff AS (
-      SELECT DISTINCT a.client_id, dep.advisor_id AS departed_advisor_id, dep.departure_date_key, dep.base_key
-      FROM se_library.wealth_growth.fact_advisor_assignment a
-      JOIN dep ON dep.advisor_id = a.advisor_id
-      WHERE a.end_reason = 'Advisor Departed'
-    ),
-    latest AS (SELECT MAX(snapshot_date_key) AS k FROM se_library.wealth_growth.fact_client_month)
-    SELECT aff.client_id, aff.departed_advisor_id, aff.departure_date_key, b.branch_id,
-           b.investable_assets AS aum_at_departure, n.investable_assets AS aum_current
-    FROM aff
-    JOIN se_library.wealth_growth.fact_client_month b ON b.client_id = aff.client_id AND b.snapshot_date_key = aff.base_key
-    CROSS JOIN latest
-    JOIN se_library.wealth_growth.fact_client_month n ON n.client_id = aff.client_id AND n.snapshot_date_key = latest.k
-columns:
-- name: client_id
-  data_type: long
-- name: departed_advisor_id
-  data_type: long
-- name: departure_date_key
-  data_type: long
-- name: branch_id
-  data_type: long
-- name: aum_at_departure
-  data_type: decimal(18,2)
-- name: aum_current
-  data_type: decimal(18,2)
+
+  JOIN se_library.wealth_growth.fact_client_month n ON n.client_id =
+  aff.client_id AND n.snapshot_date_key = latest.k

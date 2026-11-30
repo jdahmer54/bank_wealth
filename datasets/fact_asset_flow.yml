@@ -1,8 +1,64 @@
 unique_name: fact_asset_flow
 object_type: dataset
 label: fact_asset_flow
-description: Asset-flow transactions (query dataset) with per-type amount columns and a post-advisor-departure flag.
+description: >-
+  Asset-flow transactions (query dataset) with per-type amount columns and a
+  post-advisor-departure flag.
+columns:
+  - name: flow_id
+    data_type: long
+  - name: flow_date_key
+    data_type: long
+  - name: client_id
+    data_type: long
+  - name: account_id
+    data_type: long
+  - name: advisor_id
+    data_type: long
+  - name: branch_id
+    data_type: long
+  - name: flow_type_id
+    data_type: long
+  - name: registration_type
+    data_type: string
+  - name: flow_channel
+    data_type: string
+  - name: client_segment
+    data_type: string
+  - name: amount
+    data_type: decimal(18,2)
+  - name: nna_amount
+    data_type: decimal(18,2)
+  - name: contribution_amount
+    data_type: decimal(18,2)
+  - name: rrsp_contribution_amount
+    data_type: decimal(18,2)
+  - name: transfer_in_amount
+    data_type: decimal(18,2)
+  - name: withdrawal_amount
+    data_type: decimal(18,2)
+  - name: transfer_out_amount
+    data_type: decimal(18,2)
+  - name: post_departure_transfer_out_amount
+    data_type: decimal(18,2)
 connection_id: Connection - Wealth Growth
+dialects:
+  - dialect: DatabricksSQL
+    sql: |
+      SELECT fl.*,
+             CASE WHEN fl.flow_type_id = 1 THEN fl.amount ELSE 0 END AS contribution_amount,
+             CASE WHEN fl.flow_type_id = 1 AND fl.registration_type = 'RRSP' THEN fl.amount ELSE 0 END AS rrsp_contribution_amount,
+             CASE WHEN fl.flow_type_id = 2 THEN fl.amount ELSE 0 END AS transfer_in_amount,
+             CASE WHEN fl.flow_type_id = 3 THEN fl.amount ELSE 0 END AS withdrawal_amount,
+             CASE WHEN fl.flow_type_id = 4 THEN fl.amount ELSE 0 END AS transfer_out_amount,
+             CASE WHEN fl.flow_type_id = 4 AND d.first_departure_date_key IS NOT NULL
+                       AND fl.flow_date_key >= d.first_departure_date_key THEN fl.amount ELSE 0 END
+               AS post_departure_transfer_out_amount
+      FROM se_library.bank_wealth.fact_asset_flow fl
+      LEFT JOIN (
+        SELECT client_id, MIN(end_date_key) AS first_departure_date_key
+        FROM se_library.bank_wealth.fact_advisor_assignment WHERE end_reason = 'Advisor Departed' GROUP BY client_id
+      ) d ON d.client_id = fl.client_id
 sql: |
   SELECT fl.*,
          CASE WHEN fl.flow_type_id = 1 THEN fl.amount ELSE 0 END AS contribution_amount,
@@ -18,57 +74,3 @@ sql: |
     SELECT client_id, MIN(end_date_key) AS first_departure_date_key
     FROM se_library.wealth_growth.fact_advisor_assignment WHERE end_reason = 'Advisor Departed' GROUP BY client_id
   ) d ON d.client_id = fl.client_id
-dialects:
-- dialect: DatabricksSQL
-  sql: |
-    SELECT fl.*,
-           CASE WHEN fl.flow_type_id = 1 THEN fl.amount ELSE 0 END AS contribution_amount,
-           CASE WHEN fl.flow_type_id = 1 AND fl.registration_type = 'RRSP' THEN fl.amount ELSE 0 END AS rrsp_contribution_amount,
-           CASE WHEN fl.flow_type_id = 2 THEN fl.amount ELSE 0 END AS transfer_in_amount,
-           CASE WHEN fl.flow_type_id = 3 THEN fl.amount ELSE 0 END AS withdrawal_amount,
-           CASE WHEN fl.flow_type_id = 4 THEN fl.amount ELSE 0 END AS transfer_out_amount,
-           CASE WHEN fl.flow_type_id = 4 AND d.first_departure_date_key IS NOT NULL
-                     AND fl.flow_date_key >= d.first_departure_date_key THEN fl.amount ELSE 0 END
-             AS post_departure_transfer_out_amount
-    FROM se_library.wealth_growth.fact_asset_flow fl
-    LEFT JOIN (
-      SELECT client_id, MIN(end_date_key) AS first_departure_date_key
-      FROM se_library.wealth_growth.fact_advisor_assignment WHERE end_reason = 'Advisor Departed' GROUP BY client_id
-    ) d ON d.client_id = fl.client_id
-columns:
-- name: flow_id
-  data_type: long
-- name: flow_date_key
-  data_type: long
-- name: client_id
-  data_type: long
-- name: account_id
-  data_type: long
-- name: advisor_id
-  data_type: long
-- name: branch_id
-  data_type: long
-- name: flow_type_id
-  data_type: long
-- name: registration_type
-  data_type: string
-- name: flow_channel
-  data_type: string
-- name: client_segment
-  data_type: string
-- name: amount
-  data_type: decimal(18,2)
-- name: nna_amount
-  data_type: decimal(18,2)
-- name: contribution_amount
-  data_type: decimal(18,2)
-- name: rrsp_contribution_amount
-  data_type: decimal(18,2)
-- name: transfer_in_amount
-  data_type: decimal(18,2)
-- name: withdrawal_amount
-  data_type: decimal(18,2)
-- name: transfer_out_amount
-  data_type: decimal(18,2)
-- name: post_departure_transfer_out_amount
-  data_type: decimal(18,2)
