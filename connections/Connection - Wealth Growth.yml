@@ -1,0 +1,6 @@
+unique_name: Connection - Wealth Growth
+label: Connection - Wealth Growth
+object_type: connection
+as_connection: Databricks
+database: se_library
+schema: wealth_growth

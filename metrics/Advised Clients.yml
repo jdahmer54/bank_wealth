@@ -1,0 +1,13 @@
+unique_name: Advised Clients
+object_type: metric
+label: Advised Clients
+description: Active clients with a dedicated advisor at month-end.
+calculation_method: sum
+format: '#,##0'
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+  - fact_client_month_Date_Dimension
+dataset: fact_client_month
+column: advised_client_flag

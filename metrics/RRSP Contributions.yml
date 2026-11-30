@@ -1,0 +1,9 @@
+unique_name: RRSP Contributions
+object_type: metric
+label: RRSP Contributions
+description: Contributions into retirement-savings (RRSP) accounts.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_asset_flow
+column: rrsp_contribution_amount

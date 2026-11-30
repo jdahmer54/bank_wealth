@@ -1,0 +1,14 @@
+unique_name: Clients Crossed 250K This FY
+object_type: metric
+label: Clients Crossed 250K This FY
+description: Clients whose investable assets are at or above $250K at month-end but were below $250K at the prior fiscal year-end
+  (Oct 31). Filter Segment = Retail and Advisor = No Dedicated Advisor for under-served affluent clients.
+calculation_method: sum
+format: '#,##0'
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+  - fact_client_month_Date_Dimension
+dataset: fact_client_month
+column: crossed_250k_this_fy_flag

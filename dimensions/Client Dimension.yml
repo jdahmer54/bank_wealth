@@ -1,0 +1,144 @@
+unique_name: Client Dimension
+object_type: dimension
+label: Client Dimension
+description: 'Client household (no PII): onboarding segment, channel, life stage, product-holding and advisor-departure attributes.'
+type: standard
+hierarchies:
+- unique_name: Client by Onboarding Segment
+  label: Client by Onboarding Segment
+  description: Onboarding Segment > Client.
+  folder: Client Attributes
+  levels:
+  - unique_name: Onboarding Segment
+  - unique_name: Client
+    secondary_attributes:
+    - unique_name: Age Band
+      label: Age Band
+      description: Client age band.
+      dataset: dim_client
+      folder: Client Attributes
+      key_columns:
+      - age_band
+      name_column: age_band
+      associated_hierarchy: Client by Onboarding Segment
+    - unique_name: Life Stage
+      label: Life Stage
+      description: Life stage derived from age band.
+      dataset: dim_client
+      folder: Client Attributes
+      key_columns:
+      - life_stage
+      name_column: life_stage
+      associated_hierarchy: Client by Onboarding Segment
+    - unique_name: Current Segment
+      label: Current Segment
+      description: Segment at the latest snapshot.
+      dataset: dim_client
+      folder: Client Attributes
+      key_columns:
+      - current_segment
+      name_column: current_segment
+      associated_hierarchy: Client by Onboarding Segment
+    - unique_name: Segment at Window Start
+      label: Segment at Window Start
+      description: Segment in Nov 2023, or 'New Client' if acquired later.
+      dataset: dim_client
+      folder: Client Attributes
+      key_columns:
+      - segment_at_window_start
+      name_column: segment_at_window_start
+      associated_hierarchy: Client by Onboarding Segment
+    - unique_name: Client Status
+      label: Client Status
+      description: Active or Closed.
+      dataset: dim_client
+      folder: Client Attributes
+      key_columns:
+      - client_status
+      name_column: client_status
+      associated_hierarchy: Client by Onboarding Segment
+    - unique_name: Acquired in Window
+      label: Acquired in Window
+      description: True if the client joined during Nov 2023 - Oct 2026.
+      dataset: dim_client
+      folder: Client Attributes
+      key_columns:
+      - acquired_in_window
+      name_column: acquired_in_window
+      associated_hierarchy: Client by Onboarding Segment
+    - unique_name: Has Managed Portfolio
+      label: Has Managed Portfolio
+      description: Yes if the client ever held the Managed Portfolio Solution.
+      dataset: dim_client
+      folder: Client Attributes
+      key_columns:
+      - has_managed_portfolio
+      name_column: has_managed_portfolio
+      associated_hierarchy: Client by Onboarding Segment
+    - unique_name: Has Premium Travel Card
+      label: Has Premium Travel Card
+      description: Yes if the client holds the Premium Travel Rewards Card.
+      dataset: dim_client
+      folder: Client Attributes
+      key_columns:
+      - has_premium_travel_card
+      name_column: has_premium_travel_card
+      associated_hierarchy: Client by Onboarding Segment
+    - unique_name: Has Mortgage
+      label: Has Mortgage
+      description: Yes if the client holds a residential mortgage.
+      dataset: dim_client
+      folder: Client Attributes
+      key_columns:
+      - has_mortgage
+      name_column: has_mortgage
+      associated_hierarchy: Client by Onboarding Segment
+    - unique_name: Upgrade Predictor Bundle
+      label: Upgrade Predictor Bundle
+      description: Combination of Managed Portfolio and Premium Travel Card holdings (upgrade-propensity signal).
+      dataset: dim_client
+      folder: Client Attributes
+      key_columns:
+      - upgrade_predictor_bundle
+      name_column: upgrade_predictor_bundle
+      associated_hierarchy: Client by Onboarding Segment
+    - unique_name: Affected by Advisor Departure
+      label: Affected by Advisor Departure
+      description: Yes if the client was reassigned because their advisor departed.
+      dataset: dim_client
+      folder: Client Attributes
+      key_columns:
+      - affected_by_advisor_departure
+      name_column: affected_by_advisor_departure
+      associated_hierarchy: Client by Onboarding Segment
+- unique_name: Client by Channel
+  label: Client by Channel
+  description: Primary Channel > Client.
+  folder: Client Attributes
+  levels:
+  - unique_name: Primary Channel
+  - unique_name: Client
+level_attributes:
+- unique_name: Onboarding Segment
+  label: Onboarding Segment
+  description: Segment when the client was onboarded (before any upgrade).
+  dataset: dim_client
+  key_columns:
+  - onboarding_segment
+  name_column: onboarding_segment
+- unique_name: Primary Channel
+  label: Primary Channel
+  description: Digital-First, Branch or Advisor-Led.
+  dataset: dim_client
+  key_columns:
+  - primary_channel
+  name_column: primary_channel
+- unique_name: Client
+  label: Client
+  description: Client household code.
+  dataset: dim_client
+  key_columns:
+  - client_id
+  name_column: client_code
+  sort_column: client_code
+  is_unique_key: true

@@ -1,0 +1,9 @@
+unique_name: AUM at Departure
+object_type: metric
+label: AUM at Departure
+description: Investable assets of affected clients at the month-end before their advisor departed.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_departure_impact
+column: aum_at_departure

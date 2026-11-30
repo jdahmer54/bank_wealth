@@ -1,0 +1,26 @@
+unique_name: dim_account
+object_type: dataset
+label: dim_account
+description: Accounts held by clients (banking, lending, investment x registration). Also a fact for account counts.
+connection_id: Connection - Wealth Growth
+table: dim_account
+columns:
+- name: account_id
+  data_type: long
+- name: client_id
+  data_type: long
+- name: product_id
+  data_type: long
+- name: registration_type
+  data_type: string
+- name: open_date
+  data_type: date
+- name: close_date
+  data_type: date
+- name: account_status
+  data_type: string
+- name: open_channel
+  data_type: string
+- name: is_open_flag
+  data_type: long
+  sql: case when account_status = 'Open' then 1 else 0 end

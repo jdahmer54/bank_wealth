@@ -1,0 +1,100 @@
+unique_name: Branch Dimension
+object_type: dimension
+label: Branch Dimension
+description: 'Servicing location: Region Group > Region > Branch. For advised clients the advisor''s office; for clients without
+  an advisor their home banking centre.'
+type: standard
+hierarchies:
+- unique_name: Branch Geography
+  label: Branch Geography
+  description: Region Group > Region > Branch.
+  folder: Location Attributes
+  levels:
+  - unique_name: Region Group
+  - unique_name: Region
+    secondary_attributes:
+    - unique_name: Province
+      label: Province
+      description: Province code(s) covered by the region.
+      dataset: dim_region
+      folder: Location Attributes
+      key_columns:
+      - province
+      name_column: province
+  - unique_name: Branch
+    secondary_attributes:
+    - unique_name: Branch Type
+      label: Branch Type
+      description: Banking Centre, investment-advisor office or private wealth office.
+      dataset: dim_branch
+      folder: Location Attributes
+      key_columns:
+      - branch_type
+      name_column: branch_type
+      associated_hierarchy: Branch Geography
+    - unique_name: Branch Location
+      label: Branch Location
+      description: Neighbourhood / city of the branch.
+      dataset: dim_branch
+      folder: Location Attributes
+      key_columns:
+      - branch_location
+      name_column: branch_location
+      associated_hierarchy: Branch Geography
+    - unique_name: Branch Business Line
+      label: Branch Business Line
+      description: Business line the branch serves.
+      dataset: dim_branch
+      folder: Location Attributes
+      key_columns:
+      - business_line
+      name_column: business_line
+      associated_hierarchy: Branch Geography
+- unique_name: Branch by Type
+  label: Branch by Type
+  description: Branch Type > Branch.
+  folder: Location Attributes
+  levels:
+  - unique_name: Branch Type Level
+  - unique_name: Branch
+level_attributes:
+- unique_name: Region Group
+  label: Region Group
+  description: Ontario, Quebec, British Columbia, Prairies, Atlantic.
+  dataset: dim_region
+  key_columns:
+  - region_group
+  name_column: region_group
+- unique_name: Region
+  label: Region
+  description: Wealth region (e.g. Greater Toronto Area).
+  dataset: dim_region
+  key_columns:
+  - region_id
+  name_column: region_name
+  sort_column: region_name
+  is_unique_key: true
+- unique_name: Branch
+  label: Branch
+  description: Branch or office name.
+  dataset: dim_branch
+  key_columns:
+  - branch_id
+  name_column: branch_name
+  sort_column: branch_name
+  is_unique_key: true
+- unique_name: Branch Type Level
+  label: Branch Type
+  description: Banking Centre / investment-advisor office / private wealth office.
+  dataset: dim_branch
+  key_columns:
+  - branch_type
+  name_column: branch_type
+relationships:
+- from:
+    dataset: dim_branch
+    join_columns:
+    - region_id
+  to:
+    level: Region
+  type: snowflake

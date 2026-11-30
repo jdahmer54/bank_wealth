@@ -1,0 +1,9 @@
+unique_name: Flow Count
+object_type: metric
+label: Flow Count
+description: Number of asset-flow transactions.
+calculation_method: count non-null
+format: '#,##0'
+unrelated_dimensions_handling: repeat
+dataset: fact_asset_flow
+column: flow_id

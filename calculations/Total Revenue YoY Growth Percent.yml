@@ -1,0 +1,7 @@
+unique_name: Total Revenue YoY Growth Percent
+object_type: metric_calc
+label: Total Revenue YoY Growth Percent
+description: Total Revenue vs the same period last fiscal year, as a percent.
+expression: CASE WHEN ISEMPTY([Measures].[Total Revenue Prior Year]) OR [Measures].[Total Revenue Prior Year] = 0 THEN NULL
+  ELSE ([Measures].[Total Revenue] - [Measures].[Total Revenue Prior Year]) / ABS([Measures].[Total Revenue Prior Year]) END
+format: percent

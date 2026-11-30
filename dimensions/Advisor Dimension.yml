@@ -1,0 +1,100 @@
+unique_name: Advisor Dimension
+object_type: dimension
+label: Advisor Dimension
+description: Dedicated advisor on the client relationship (-1 = No Dedicated Advisor). Tenure measured as of Oct 31 2026 or
+  the departure date.
+type: standard
+hierarchies:
+- unique_name: Advisor by Business Line
+  label: Advisor by Business Line
+  description: Advisor Business Line > Advisor.
+  folder: Advisor Attributes
+  levels:
+  - unique_name: Advisor Business Line
+  - unique_name: Advisor
+    secondary_attributes:
+    - unique_name: Advisor Role
+      label: Advisor Role
+      description: Advisor role / title.
+      dataset: dim_advisor
+      folder: Advisor Attributes
+      key_columns:
+      - advisor_role
+      name_column: advisor_role
+      associated_hierarchy: Advisor by Business Line
+    - unique_name: Advisor Status
+      label: Advisor Status
+      description: Active, Departed, or Not Applicable (no dedicated advisor).
+      dataset: dim_advisor
+      folder: Advisor Attributes
+      key_columns:
+      - advisor_status
+      name_column: advisor_status
+      associated_hierarchy: Advisor by Business Line
+    - unique_name: Departure Destination
+      label: Departure Destination
+      description: Where a departed advisor went (independent dealer, bank-owned dealer, retirement).
+      dataset: dim_advisor
+      folder: Advisor Attributes
+      key_columns:
+      - departure_destination
+      name_column: departure_destination
+      associated_hierarchy: Advisor by Business Line
+    - unique_name: Departure Date
+      label: Departure Date
+      description: Date the advisor left.
+      dataset: dim_advisor
+      folder: Advisor Attributes
+      key_columns:
+      - departure_date
+      name_column: departure_date
+      associated_hierarchy: Advisor by Business Line
+    - unique_name: Hire Date
+      label: Hire Date
+      description: Advisor hire date.
+      dataset: dim_advisor
+      folder: Advisor Attributes
+      key_columns:
+      - hire_date
+      name_column: hire_date
+      associated_hierarchy: Advisor by Business Line
+    - unique_name: Tenure Years
+      label: Tenure Years
+      description: Tenure in years as of Oct 31 2026 (or at departure).
+      dataset: dim_advisor
+      folder: Advisor Attributes
+      key_columns:
+      - tenure_years
+      name_column: tenure_years
+      associated_hierarchy: Advisor by Business Line
+- unique_name: Advisor by Tenure
+  label: Advisor by Tenure
+  description: Tenure Band > Advisor.
+  folder: Advisor Attributes
+  levels:
+  - unique_name: Tenure Band
+  - unique_name: Advisor
+level_attributes:
+- unique_name: Advisor Business Line
+  label: Advisor Business Line
+  description: Advice business line of the advisor.
+  dataset: dim_advisor
+  key_columns:
+  - business_line
+  name_column: business_line
+- unique_name: Tenure Band
+  label: Tenure Band
+  description: <5 yrs, 5-10 yrs, 10-20 yrs, 20+ yrs, Not Applicable.
+  dataset: dim_advisor
+  key_columns:
+  - tenure_band
+  name_column: tenure_band
+- unique_name: Advisor
+  label: Advisor
+  description: Advisor name.
+  dataset: dim_advisor
+  key_columns:
+  - advisor_id
+  name_column: advisor_name
+  sort_column: advisor_name
+  is_unique_key: true

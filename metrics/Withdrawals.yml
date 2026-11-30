@@ -1,0 +1,9 @@
+unique_name: Withdrawals
+object_type: metric
+label: Withdrawals
+description: Client withdrawals.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_asset_flow
+column: withdrawal_amount

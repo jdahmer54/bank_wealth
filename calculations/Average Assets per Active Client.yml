@@ -1,0 +1,7 @@
+unique_name: Average Assets per Active Client
+object_type: metric_calc
+label: Average Assets per Active Client
+description: Investable assets per active client household.
+expression: CASE WHEN ISEMPTY([Measures].[Active Clients]) OR [Measures].[Active Clients] = 0 THEN NULL ELSE [Measures].[Investable
+  Assets] / [Measures].[Active Clients] END
+format: $#,##0

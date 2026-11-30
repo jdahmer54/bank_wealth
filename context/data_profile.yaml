@@ -1,0 +1,839 @@
+spec: Tabular Data Profile
+dataset: cibc_wealth_growth
+currency: CAD
+tables:
+- name: dim_date
+  description: Daily calendar Nov 1 2023 - Oct 31 2026 with CIBC fiscal attributes (FY ends Oct 31) and RRSP/TFSA season flags.
+  row_count: 1096
+  primary_key:
+  - date_key
+  columns:
+  - name: date_key
+    type: BIGINT
+    null_count: 0
+    distinct_count: 1096
+  - name: full_date
+    type: DATE
+    null_count: 0
+    distinct_count: 1096
+  - name: calendar_year
+    type: INT
+    null_count: 0
+    distinct_count: 4
+    min: 2023.0
+    max: 2026.0
+    mean: 2024.83
+  - name: calendar_quarter
+    type: INT
+    null_count: 0
+    distinct_count: 4
+    min: 1.0
+    max: 4.0
+    mean: 2.51
+  - name: calendar_month
+    type: INT
+    null_count: 0
+    distinct_count: 12
+    min: 1.0
+    max: 12.0
+    mean: 6.52
+  - name: month_name
+    type: STRING
+    null_count: 0
+    distinct_count: 12
+    values:
+    - April
+    - August
+    - December
+    - February
+    - January
+    - July
+    - June
+    - March
+    - May
+    - November
+    - October
+    - September
+  - name: year_month
+    type: STRING
+    null_count: 0
+    distinct_count: 36
+  - name: day_of_month
+    type: INT
+    null_count: 0
+    distinct_count: 31
+    min: 1.0
+    max: 31.0
+    mean: 15.73
+  - name: day_of_week
+    type: STRING
+    null_count: 0
+    distinct_count: 7
+    values:
+    - Friday
+    - Monday
+    - Saturday
+    - Sunday
+    - Thursday
+    - Tuesday
+    - Wednesday
+  - name: fiscal_year
+    type: INT
+    null_count: 0
+    distinct_count: 3
+    min: 2024.0
+    max: 2026.0
+    mean: 2025.0
+  - name: fiscal_year_label
+    type: STRING
+    null_count: 0
+    distinct_count: 3
+    values:
+    - FY24
+    - FY25
+    - FY26
+  - name: fiscal_quarter
+    type: INT
+    null_count: 0
+    distinct_count: 4
+    min: 1.0
+    max: 4.0
+    mean: 2.5
+  - name: fiscal_quarter_label
+    type: STRING
+    null_count: 0
+    distinct_count: 12
+    values:
+    - FY24 Q1
+    - FY24 Q2
+    - FY24 Q3
+    - FY24 Q4
+    - FY25 Q1
+    - FY25 Q2
+    - FY25 Q3
+    - FY25 Q4
+    - FY26 Q1
+    - FY26 Q2
+    - FY26 Q3
+    - FY26 Q4
+  - name: fiscal_month
+    type: INT
+    null_count: 0
+    distinct_count: 12
+    min: 1.0
+    max: 12.0
+    mean: 6.52
+  - name: is_month_end
+    type: BOOLEAN
+    null_count: 0
+    distinct_count: 2
+    true_share: 0.033
+  - name: is_rrsp_season
+    type: BOOLEAN
+    null_count: 0
+    distinct_count: 2
+    true_share: 0.168
+  - name: is_tfsa_new_room_month
+    type: BOOLEAN
+    null_count: 0
+    distinct_count: 2
+    true_share: 0.085
+- name: dim_region
+  description: 11 CIBC wealth regions across Canada, grouped Ontario / Quebec / British Columbia / Prairies / Atlantic.
+  row_count: 11
+  primary_key:
+  - region_id
+  columns:
+  - name: region_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 11
+  - name: region_name
+    type: STRING
+    null_count: 0
+    distinct_count: 11
+    values:
+    - Atlantic Canada
+    - BC Interior & Vancouver Island
+    - Calgary & Southern Alberta
+    - Edmonton & Northern Alberta
+    - Greater Montreal
+    - Greater Toronto Area
+    - Greater Vancouver
+    - Ottawa & Eastern Ontario
+    - Quebec City & Eastern Quebec
+    - Saskatchewan & Manitoba
+    - Southwestern Ontario
+  - name: province
+    type: STRING
+    null_count: 0
+    distinct_count: 6
+    values:
+    - AB
+    - BC
+    - NS/NB/NL/PE
+    - 'ON'
+    - QC
+    - SK/MB
+  - name: region_group
+    type: STRING
+    null_count: 0
+    distinct_count: 5
+    values:
+    - Atlantic
+    - British Columbia
+    - Ontario
+    - Prairies
+    - Quebec
+- name: dim_branch
+  description: Banking centres (Imperial Service), Wood Gundy offices and Private Wealth offices.
+  row_count: 47
+  primary_key:
+  - branch_id
+  columns:
+  - name: branch_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 47
+  - name: branch_name
+    type: STRING
+    null_count: 0
+    distinct_count: 47
+  - name: branch_type
+    type: STRING
+    null_count: 0
+    distinct_count: 3
+    values:
+    - Banking Centre
+    - Private Wealth Office
+    - Wood Gundy Office
+  - name: business_line
+    type: STRING
+    null_count: 0
+    distinct_count: 3
+    values:
+    - Imperial Service
+    - Private Wealth
+    - Wood Gundy
+  - name: branch_location
+    type: STRING
+    null_count: 0
+    distinct_count: 32
+  - name: region_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 11
+    foreign_key: dim_region
+- name: dim_advisor
+  description: Imperial Service, Wood Gundy and Private Wealth advisors (fictional names) incl. departures; advisor_id -1
+    = No Dedicated Advisor (unknown member).
+  row_count: 375
+  primary_key:
+  - advisor_id
+  columns:
+  - name: advisor_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 375
+  - name: advisor_name
+    type: STRING
+    null_count: 0
+    distinct_count: 375
+  - name: advisor_role
+    type: STRING
+    null_count: 0
+    distinct_count: 4
+    values:
+    - Imperial Service Financial Advisor
+    - Not Applicable
+    - Private Wealth Advisor
+    - Wood Gundy Investment Advisor
+  - name: business_line
+    type: STRING
+    null_count: 0
+    distinct_count: 4
+    values:
+    - Imperial Service
+    - Private Wealth
+    - Retail Banking
+    - Wood Gundy
+  - name: branch_id
+    type: BIGINT
+    null_count: 1
+    distinct_count: 47
+    foreign_key: dim_branch
+  - name: hire_date
+    type: DATE
+    null_count: 1
+    distinct_count: 364
+  - name: departure_date
+    type: DATE
+    null_count: 347
+    distinct_count: 27
+  - name: departure_destination
+    type: STRING
+    null_count: 347
+    distinct_count: 3
+    values:
+    - Competitor - Bank-Owned Dealer
+    - Competitor - Independent Dealer
+    - Retirement
+  - name: advisor_status
+    type: STRING
+    null_count: 0
+    distinct_count: 3
+    values:
+    - Active
+    - Departed
+    - Not Applicable
+  - name: tenure_years
+    type: DOUBLE
+    null_count: 1
+    distinct_count: 199
+    min: 0.4
+    max: 33.9
+    mean: 11.87
+  - name: tenure_band
+    type: STRING
+    null_count: 0
+    distinct_count: 5
+    values:
+    - 10-20 yrs
+    - 20+ yrs
+    - 5-10 yrs
+    - <5 yrs
+    - Not Applicable
+- name: dim_product
+  description: Banking, lending and investment product catalogue with revenue type.
+  row_count: 16
+  primary_key:
+  - product_id
+  columns:
+  - name: product_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 16
+  - name: product_name
+    type: STRING
+    null_count: 0
+    distinct_count: 16
+  - name: product_category
+    type: STRING
+    null_count: 0
+    distinct_count: 12
+    values:
+    - Advisory Account
+    - Brokerage
+    - Chequing
+    - Credit Card
+    - Discretionary Account
+    - GIC
+    - HELOC
+    - Line of Credit
+    - Managed Portfolio
+    - Mortgage
+    - Mutual Funds
+    - Savings
+  - name: product_line
+    type: STRING
+    null_count: 0
+    distinct_count: 3
+    values:
+    - Banking
+    - Investments
+    - Lending
+  - name: revenue_type
+    type: STRING
+    null_count: 0
+    distinct_count: 3
+    values:
+    - Fee-Based
+    - Net Interest
+    - Transactional
+  - name: is_investment
+    type: BOOLEAN
+    null_count: 0
+    distinct_count: 2
+    true_share: 0.5
+- name: dim_flow_type
+  description: Asset-flow types; counts_toward_nna flags external flows that make up Net New Assets.
+  row_count: 5
+  primary_key:
+  - flow_type_id
+  columns:
+  - name: flow_type_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 5
+  - name: flow_type_name
+    type: STRING
+    null_count: 0
+    distinct_count: 5
+    values:
+    - Contribution
+    - External Transfer In
+    - External Transfer Out
+    - Internal Transfer
+    - Withdrawal
+  - name: flow_direction
+    type: STRING
+    null_count: 0
+    distinct_count: 3
+    values:
+    - Inflow
+    - Internal
+    - Outflow
+  - name: counts_toward_nna
+    type: BOOLEAN
+    null_count: 0
+    distinct_count: 2
+    true_share: 0.8
+  - name: nna_sign
+    type: INT
+    null_count: 0
+    distinct_count: 3
+    min: -1.0
+    max: 1.0
+    mean: 0.0
+- name: dim_client
+  description: Client households (no PII). Segment at onboarding/window start/current, primary channel, life stage.
+  row_count: 23000
+  primary_key:
+  - client_id
+  columns:
+  - name: client_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 23000
+  - name: client_code
+    type: STRING
+    null_count: 0
+    distinct_count: 23000
+  - name: age_band
+    type: STRING
+    null_count: 0
+    distinct_count: 6
+    values:
+    - 25-34
+    - 35-44
+    - 45-54
+    - 55-64
+    - 65-74
+    - 75+
+  - name: life_stage
+    type: STRING
+    null_count: 0
+    distinct_count: 6
+    values:
+    - Early Career
+    - Early Retirement
+    - Family Building
+    - Legacy Planning
+    - Peak Earning
+    - Pre-Retirement
+  - name: primary_channel
+    type: STRING
+    null_count: 0
+    distinct_count: 3
+    values:
+    - Advisor-Led
+    - Branch
+    - Digital-First
+  - name: home_branch_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 32
+    foreign_key: dim_branch
+  - name: client_since_date
+    type: DATE
+    null_count: 0
+    distinct_count: 9801
+  - name: acquired_in_window
+    type: BOOLEAN
+    null_count: 0
+    distinct_count: 2
+    true_share: 0.13
+  - name: segment_at_window_start
+    type: STRING
+    null_count: 0
+    distinct_count: 5
+    values:
+    - Imperial Service
+    - New Client
+    - Private Wealth
+    - Retail
+    - Wood Gundy
+  - name: onboarding_segment
+    type: STRING
+    null_count: 0
+    distinct_count: 4
+    values:
+    - Imperial Service
+    - Private Wealth
+    - Retail
+    - Wood Gundy
+  - name: current_segment
+    type: STRING
+    null_count: 0
+    distinct_count: 4
+    values:
+    - Imperial Service
+    - Private Wealth
+    - Retail
+    - Wood Gundy
+  - name: upgrade_date_key
+    type: BIGINT
+    null_count: 22167
+    distinct_count: 35
+    foreign_key: dim_date
+  - name: client_status
+    type: STRING
+    null_count: 0
+    distinct_count: 2
+    values:
+    - Active
+    - Closed
+- name: dim_account
+  description: Accounts held by clients; investment accounts carry an RRSP/TFSA/Non-Registered registration. Closed on upgrade
+    (platform swap) or client exit.
+  row_count: 137796
+  primary_key:
+  - account_id
+  columns:
+  - name: account_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 137796
+  - name: client_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 23000
+    foreign_key: dim_client
+  - name: product_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 16
+    foreign_key: dim_product
+  - name: registration_type
+    type: STRING
+    null_count: 0
+    distinct_count: 4
+    values:
+    - Non-Registered
+    - Not Applicable
+    - RRSP
+    - TFSA
+  - name: open_date
+    type: DATE
+    null_count: 0
+    distinct_count: 9908
+  - name: close_date
+    type: DATE
+    null_count: 129975
+    distinct_count: 579
+  - name: account_status
+    type: STRING
+    null_count: 0
+    distinct_count: 2
+    values:
+    - Closed
+    - Open
+  - name: open_channel
+    type: STRING
+    null_count: 0
+    distinct_count: 3
+    values:
+    - Advisor
+    - Branch
+    - Digital
+- name: fact_client_month
+  description: 'Periodic snapshot: one row per client per month-end from first appearance to window end (entities persist).
+    Balances semi-additive (last value over snapshot date); flows and revenue additive.'
+  row_count: 774166
+  primary_key:
+  - snapshot_date_key
+  - client_id
+  columns:
+  - name: snapshot_date_key
+    type: BIGINT
+    null_count: 0
+    distinct_count: 36
+    foreign_key: dim_date
+  - name: client_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 23000
+    foreign_key: dim_client
+  - name: advisor_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 371
+    foreign_key: dim_advisor
+  - name: branch_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 47
+    foreign_key: dim_branch
+  - name: client_segment
+    type: STRING
+    null_count: 0
+    distinct_count: 4
+    values:
+    - Imperial Service
+    - Private Wealth
+    - Retail
+    - Wood Gundy
+  - name: has_dedicated_advisor
+    type: BOOLEAN
+    null_count: 0
+    distinct_count: 2
+    true_share: 0.409
+  - name: fee_based_aum
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 728279
+    min: 0.0
+    max: 36827163.62
+    mean: 301931.92
+    additivity: semi-additive (last non-empty over snapshot_date_key)
+  - name: transactional_assets
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 714091
+    min: 0.0
+    max: 26164693.18
+    mean: 176784.56
+    additivity: semi-additive (last non-empty over snapshot_date_key)
+  - name: deposit_gic_balance
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 733354
+    min: 0.0
+    max: 4976318.75
+    mean: 72041.54
+    additivity: semi-additive (last non-empty over snapshot_date_key)
+  - name: investable_assets
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 751072
+    min: 0.0
+    max: 60700298.59
+    mean: 550758.02
+    additivity: semi-additive (last non-empty over snapshot_date_key)
+  - name: loan_balance
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 279598
+    min: 0.0
+    max: 2293451.94
+    mean: 131820.72
+    additivity: semi-additive (last non-empty over snapshot_date_key)
+  - name: gross_inflows
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 16459
+    min: 0.0
+    max: 38816300.38
+    mean: 6963.16
+    additivity: additive
+  - name: gross_outflows
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 86763
+    min: 0.0
+    max: 27733861.6
+    mean: 3488.82
+    additivity: additive
+  - name: net_new_assets
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 102279
+    min: -27733861.6
+    max: 38816300.38
+    mean: 3474.34
+    additivity: additive
+  - name: market_change
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 495235
+    min: -3840920.65
+    max: 2201054.15
+    mean: 4138.2
+    additivity: additive
+  - name: fee_based_revenue
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 115014
+    min: 0.0
+    max: 25923.81
+    mean: 271.88
+    additivity: additive
+  - name: transactional_revenue
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 68372
+    min: 0.0
+    max: 23256.62
+    mean: 102.51
+    additivity: additive
+  - name: net_interest_revenue
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 106012
+    min: 0.0
+    max: 8850.67
+    mean: 252.01
+    additivity: additive
+  - name: total_revenue
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 176623
+    min: 0.0
+    max: 50093.4
+    mean: 626.39
+    additivity: additive
+  - name: product_count
+    type: INT
+    null_count: 0
+    distinct_count: 7
+    min: 0.0
+    max: 7.0
+    mean: 3.8
+    additivity: semi-additive (last non-empty over snapshot_date_key)
+  - name: is_active
+    type: BOOLEAN
+    null_count: 0
+    distinct_count: 2
+    true_share: 0.979
+- name: fact_asset_flow
+  description: 'Transaction grain: one row per asset flow. Sum of nna_amount by month reconciles to fact_client_month.net_new_assets.'
+  row_count: 339187
+  primary_key:
+  - flow_id
+  columns:
+  - name: flow_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 339187
+  - name: flow_date_key
+    type: BIGINT
+    null_count: 0
+    distinct_count: 1096
+    foreign_key: dim_date
+  - name: client_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 23000
+    foreign_key: dim_client
+  - name: account_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 69266
+    foreign_key: dim_account
+  - name: advisor_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 371
+    foreign_key: dim_advisor
+  - name: branch_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 47
+    foreign_key: dim_branch
+  - name: flow_type_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 5
+    foreign_key: dim_flow_type
+  - name: registration_type
+    type: STRING
+    null_count: 0
+    distinct_count: 3
+    values:
+    - Non-Registered
+    - RRSP
+    - TFSA
+  - name: flow_channel
+    type: STRING
+    null_count: 0
+    distinct_count: 3
+    values:
+    - Advisor
+    - Branch
+    - Digital
+  - name: client_segment
+    type: STRING
+    null_count: 0
+    distinct_count: 4
+    values:
+    - Imperial Service
+    - Private Wealth
+    - Retail
+    - Wood Gundy
+  - name: amount
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 136536
+    min: 11.78
+    max: 27733861.6
+    mean: 25651.88
+    additivity: additive
+  - name: nna_amount
+    type: DECIMAL(18,2)
+    null_count: 0
+    distinct_count: 106724
+    min: -27733861.6
+    max: 27188587.78
+    mean: 7929.9
+    additivity: additive
+- name: fact_advisor_assignment
+  description: Client-advisor relationship history (accumulating). end_reason 'Advisor Departed' marks book reassignment after
+    a departure.
+  row_count: 10766
+  primary_key:
+  - assignment_id
+  columns:
+  - name: assignment_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 10766
+  - name: client_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 10005
+    foreign_key: dim_client
+  - name: advisor_id
+    type: BIGINT
+    null_count: 0
+    distinct_count: 370
+    foreign_key: dim_advisor
+  - name: start_date_key
+    type: BIGINT
+    null_count: 0
+    distinct_count: 3121
+  - name: end_date_key
+    type: BIGINT
+    null_count: 9624
+    distinct_count: 63
+    foreign_key: dim_date
+  - name: start_reason
+    type: STRING
+    null_count: 0
+    distinct_count: 4
+    values:
+    - Initial Book
+    - New Client
+    - Reassignment
+    - Upgrade Referral
+  - name: end_reason
+    type: STRING
+    null_count: 9624
+    distinct_count: 2
+    values:
+    - Advisor Departed
+    - Client Exited
+  - name: is_current
+    type: BOOLEAN
+    null_count: 0
+    distinct_count: 2
+    true_share: 0.894

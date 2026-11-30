@@ -1,0 +1,7 @@
+unique_name: Net New Assets Fiscal YTD
+object_type: metric_calc
+label: Net New Assets Fiscal YTD
+description: Net New Assets fiscal year-to-date (fiscal year starts November).
+expression: CASE WHEN ISEMPTY([Measures].[Net New Assets]) THEN NULL ELSE Aggregate(PeriodsToDate([Date Dimension].[Fiscal
+  Calendar].[Fiscal Year], [Date Dimension].[Fiscal Calendar].CurrentMember), [Measures].[Net New Assets]) END
+format: $#,##0

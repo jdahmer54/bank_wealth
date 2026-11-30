@@ -1,0 +1,56 @@
+unique_name: dim_date
+object_type: dataset
+label: dim_date
+description: Daily calendar Nov 2023 - Oct 2026 with fiscal (Nov-Oct) attributes and RRSP/TFSA season flags.
+connection_id: Connection - Wealth Growth
+table: dim_date
+columns:
+- name: date_key
+  data_type: long
+- name: full_date
+  data_type: date
+- name: calendar_year
+  data_type: int
+- name: calendar_quarter
+  data_type: int
+- name: calendar_month
+  data_type: int
+- name: month_name
+  data_type: string
+- name: year_month
+  data_type: string
+- name: day_of_month
+  data_type: int
+- name: day_of_week
+  data_type: string
+- name: fiscal_year
+  data_type: int
+- name: fiscal_year_label
+  data_type: string
+- name: fiscal_quarter
+  data_type: int
+- name: fiscal_quarter_label
+  data_type: string
+- name: fiscal_month
+  data_type: int
+- name: is_month_end
+  data_type: boolean
+- name: is_rrsp_season
+  data_type: boolean
+- name: is_tfsa_new_room_month
+  data_type: boolean
+- name: prior_fiscal_year
+  data_type: long
+  sql: fiscal_year - 1
+- name: fiscal_quarter_key
+  data_type: long
+  sql: fiscal_year * 10 + fiscal_quarter
+- name: month_key
+  data_type: long
+  sql: calendar_year * 100 + calendar_month
+- name: month_label
+  data_type: string
+  sql: concat(month_name, ' ', cast(calendar_year as string))
+- name: date_label
+  data_type: string
+  sql: cast(full_date as string)

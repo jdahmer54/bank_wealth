@@ -1,0 +1,8 @@
+unique_name: wealth_growth_catalog
+object_type: catalog
+label: Wealth Growth
+description: 'Catalog for the Wealth Growth semantic model: net new assets, advisor book economics, retail-to-advice upgrades
+  and advisor-departure leakage for an advised wealth franchise.'
+version: 1.7
+aggressive_agg_promotion: false
+build_speculative_aggs: false

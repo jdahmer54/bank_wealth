@@ -1,0 +1,9 @@
+unique_name: Post Departure Transfers Out
+object_type: metric
+label: Post Departure Transfers Out
+description: External transfers out by clients on or after their advisor's departure.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_asset_flow
+column: post_departure_transfer_out_amount

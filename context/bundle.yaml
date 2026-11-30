@@ -1,0 +1,50 @@
+# Re-run config for use-case-bundle-generator (config-driven / headless runs)
+use_case_slug: cibc_wealth_growth
+customer: CIBC
+source_url: https://www.cibc.com/en/about-cibc.html
+steer: Strategic pillar 1, grow mass affluent & private wealth (Imperial Service, Wood Gundy, Private Wealth). Wealth leadership / regional heads persona.
+
+warehouse: databricks
+target:
+  catalog: se_library
+  schema: wealth_growth
+  warehouse_id: <SUPPLY AT LOAD TIME>   # ./load.sh --warehouse-id ...
+  profile: null
+  volume: bundle_stage
+
+currency: CAD
+window:
+  snapshot_months: 36
+  current_month: 2026-10-01           # CIBC fiscal FY24 M1 (Nov 2023) .. FY26 M12 (Oct 2026)
+generator_seed: 42
+data_tier: 3
+
+use_cases_covered:
+  - Imperial Service / Wood Gundy / Private Wealth net new assets
+  - Retail-to-advice upgrade and under-served affluent clients
+  - Advisor book economics (fee-based vs transactional) and departures
+use_cases_excluded:
+  - U.S. Commercial Banking & Wealth (needs USD + FX)
+  - Capital Markets (different domain)
+  - Personal Banking credit risk / mortgage renewals (different grain)
+  - Digital acquisition funnel (Simplii / mobile)
+
+brief_nlqs:
+  - "Which regions had the highest net new assets in Imperial Service last quarter, and how does that compare year over year?"
+  - "How many personal banking clients crossed $250K in investable assets this fiscal year but still have no dedicated advisor?"
+  - "What's the fee-based vs. transactional revenue mix by advisor tenure band over the trailing 12 months?"
+  - "What's the AUM retention rate for clients whose advisor left in the last 18 months?"
+  - "Which product holdings best predict a Retail client moving up to an advised wealth segment?"
+  - "Why did total AUM fall in April 2025: market movement or client outflows?"
+  - "Which Wood Gundy office lost the most assets to departing advisors this fiscal year?"
+  - "How did RRSP-season contributions compare year over year?"
+  - "What are total AUM and revenue by business line at the latest month-end?"
+
+engineered_narratives:
+  - "GTA Imperial Service NNA ramps from May 2025 (+82% FY26 Q4 vs FY25 Q4); Prairies lag"
+  - "FY26 windfall cohort -> ~600 Retail clients cross $250K with no advisor, ~60% Digital-First"
+  - "Advisor tenure drives fee-based revenue share (87% <5 yrs -> 55% 20+ yrs)"
+  - "Advisor-departure leakage (~63% AUM retention) incl. Montreal Wood Gundy wave of 6 in Mar 2026"
+  - "Managed Portfolio + Premium Travel card holders upgrade ~3x baseline"
+  - "April 2025 tariff-shock market drawdown (-7.8%)"
+  - "RRSP (Feb / early Mar) and TFSA (Jan) contribution seasonality"

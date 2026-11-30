@@ -1,0 +1,9 @@
+unique_name: Departure Affected Clients
+object_type: metric
+label: Departure Affected Clients
+description: Clients reassigned because their advisor departed.
+calculation_method: count distinct
+format: '#,##0'
+unrelated_dimensions_handling: repeat
+dataset: fact_departure_impact
+column: client_id

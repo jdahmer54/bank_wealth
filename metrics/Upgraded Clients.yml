@@ -1,0 +1,9 @@
+unique_name: Upgraded Clients
+object_type: metric
+label: Upgraded Clients
+description: Clients whose current segment differs from their onboarding segment (moved up to advice).
+calculation_method: sum
+format: '#,##0'
+unrelated_dimensions_handling: repeat
+dataset: dim_client
+column: is_upgraded_flag

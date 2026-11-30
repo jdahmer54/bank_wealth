@@ -1,0 +1,9 @@
+unique_name: External Transfers In
+object_type: metric
+label: External Transfers In
+description: Assets transferred in from other institutions.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_asset_flow
+column: transfer_in_amount

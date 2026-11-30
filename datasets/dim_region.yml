@@ -1,0 +1,15 @@
+unique_name: dim_region
+object_type: dataset
+label: dim_region
+description: Wealth regions with province and region group.
+connection_id: Connection - Wealth Growth
+table: dim_region
+columns:
+- name: region_id
+  data_type: long
+- name: region_name
+  data_type: string
+- name: province
+  data_type: string
+- name: region_group
+  data_type: string

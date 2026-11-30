@@ -1,0 +1,9 @@
+unique_name: Contributions
+object_type: metric
+label: Contributions
+description: Client contributions.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_asset_flow
+column: contribution_amount

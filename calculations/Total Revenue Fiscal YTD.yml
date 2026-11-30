@@ -1,0 +1,7 @@
+unique_name: Total Revenue Fiscal YTD
+object_type: metric_calc
+label: Total Revenue Fiscal YTD
+description: Total Revenue fiscal year-to-date (fiscal year starts November).
+expression: CASE WHEN ISEMPTY([Measures].[Total Revenue]) THEN NULL ELSE Aggregate(PeriodsToDate([Date Dimension].[Fiscal
+  Calendar].[Fiscal Year], [Date Dimension].[Fiscal Calendar].CurrentMember), [Measures].[Total Revenue]) END
+format: $#,##0

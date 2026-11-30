@@ -1,0 +1,9 @@
+unique_name: Account Count
+object_type: metric
+label: Account Count
+description: Number of accounts.
+calculation_method: count distinct
+format: '#,##0'
+unrelated_dimensions_handling: repeat
+dataset: dim_account
+column: account_id

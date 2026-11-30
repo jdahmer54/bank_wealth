@@ -1,0 +1,133 @@
+unique_name: Date Dimension
+object_type: dimension
+label: Date Dimension
+description: 'Fiscal calendar (fiscal year runs November-October): Fiscal Year > Fiscal Quarter > Month > Day. Conformed across
+  the snapshot, flow and departure-impact facts.'
+type: time
+hierarchies:
+- unique_name: Fiscal Calendar
+  label: Fiscal Calendar
+  description: Fiscal Year > Fiscal Quarter > Month > Day (fiscal year ends October 31).
+  filter_empty: 'yes'
+  folder: Date Attributes
+  levels:
+  - unique_name: Fiscal Year
+  - unique_name: Fiscal Quarter
+    parallel_periods:
+    - key_columns:
+      - prior_fiscal_year
+      level: Fiscal Year
+    secondary_attributes:
+    - unique_name: Fiscal Quarter Number
+      label: Fiscal Quarter Number
+      description: Quarter number within the fiscal year (1-4; Q1 = Nov-Jan).
+      dataset: dim_date
+      folder: Date Attributes
+      key_columns:
+      - fiscal_quarter
+      name_column: fiscal_quarter
+      sort_column: fiscal_quarter
+  - unique_name: Month
+    parallel_periods:
+    - key_columns:
+      - prior_fiscal_year
+      level: Fiscal Year
+    secondary_attributes:
+    - unique_name: Month Name
+      label: Month Name
+      description: Calendar month name (January-December) for seasonality views.
+      dataset: dim_date
+      folder: Date Attributes
+      key_columns:
+      - month_name
+      name_column: month_name
+    - unique_name: Calendar Year
+      label: Calendar Year
+      description: Calendar (January-December) year.
+      dataset: dim_date
+      folder: Date Attributes
+      key_columns:
+      - calendar_year
+      name_column: calendar_year
+      sort_column: calendar_year
+    - unique_name: Fiscal Month Number
+      label: Fiscal Month Number
+      description: Month number within the fiscal year (1 = November).
+      dataset: dim_date
+      folder: Date Attributes
+      key_columns:
+      - fiscal_month
+      name_column: fiscal_month
+      sort_column: fiscal_month
+  - unique_name: Day
+    secondary_attributes:
+    - unique_name: Is RRSP Season
+      label: Is RRSP Season
+      description: True for January, February and March 1-2 (retirement-savings contribution deadline season).
+      dataset: dim_date
+      folder: Date Attributes
+      key_columns:
+      - is_rrsp_season
+      name_column: is_rrsp_season
+    - unique_name: Is TFSA New Room Month
+      label: Is TFSA New Room Month
+      description: True in January, when new tax-free savings contribution room opens.
+      dataset: dim_date
+      folder: Date Attributes
+      key_columns:
+      - is_tfsa_new_room_month
+      name_column: is_tfsa_new_room_month
+    - unique_name: Is Month End
+      label: Is Month End
+      description: True on the last day of each month (snapshot dates).
+      dataset: dim_date
+      folder: Date Attributes
+      key_columns:
+      - is_month_end
+      name_column: is_month_end
+    - unique_name: Day of Week
+      label: Day of Week
+      description: Weekday name.
+      dataset: dim_date
+      folder: Date Attributes
+      key_columns:
+      - day_of_week
+      name_column: day_of_week
+level_attributes:
+- unique_name: Fiscal Year
+  label: Fiscal Year
+  description: Fiscal year (FY24-FY26); FY26 = Nov 2025 - Oct 2026.
+  dataset: dim_date
+  key_columns:
+  - fiscal_year
+  name_column: fiscal_year_label
+  sort_column: fiscal_year
+  time_unit: year
+- unique_name: Fiscal Quarter
+  label: Fiscal Quarter
+  description: Fiscal quarter (e.g. FY26 Q4 = Aug-Oct 2026).
+  dataset: dim_date
+  key_columns:
+  - fiscal_quarter_key
+  name_column: fiscal_quarter_label
+  sort_column: fiscal_quarter_key
+  time_unit: quarter
+- unique_name: Month
+  label: Month
+  description: Calendar month (e.g. October 2026); month-end is the snapshot date.
+  dataset: dim_date
+  key_columns:
+  - month_key
+  name_column: month_label
+  sort_column: month_key
+  time_unit: month
+- unique_name: Day
+  label: Day
+  description: Calendar day.
+  dataset: dim_date
+  key_columns:
+  - date_key
+  name_column: date_label
+  sort_column: date_key
+  is_unique_key: true
+  time_unit: day

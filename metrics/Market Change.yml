@@ -1,0 +1,9 @@
+unique_name: Market Change
+object_type: metric
+label: Market Change
+description: Change in assets from market movement and interest (AUM change not explained by net new assets).
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_client_month
+column: market_change

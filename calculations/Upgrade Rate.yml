@@ -1,0 +1,7 @@
+unique_name: Upgrade Rate
+object_type: metric_calc
+label: Upgrade Rate
+description: Upgraded clients / client households (slice by Onboarding Segment = Retail and Upgrade Predictor Bundle).
+expression: CASE WHEN ISEMPTY([Measures].[Client Households]) OR [Measures].[Client Households] = 0 THEN NULL ELSE [Measures].[Upgraded
+  Clients] / [Measures].[Client Households] END
+format: percent

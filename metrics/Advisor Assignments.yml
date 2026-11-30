@@ -1,0 +1,9 @@
+unique_name: Advisor Assignments
+object_type: metric
+label: Advisor Assignments
+description: Client-advisor relationship spells.
+calculation_method: count non-null
+format: '#,##0'
+unrelated_dimensions_handling: repeat
+dataset: fact_advisor_assignment
+column: assignment_id

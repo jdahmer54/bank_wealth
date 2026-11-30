@@ -1,0 +1,26 @@
+unique_name: fact_advisor_assignment
+object_type: dataset
+label: fact_advisor_assignment
+description: Client-advisor relationship spells; departure reassignments flagged.
+connection_id: Connection - Wealth Growth
+table: fact_advisor_assignment
+columns:
+- name: assignment_id
+  data_type: long
+- name: client_id
+  data_type: long
+- name: advisor_id
+  data_type: long
+- name: start_date_key
+  data_type: long
+- name: end_date_key
+  data_type: long
+- name: start_reason
+  data_type: string
+- name: end_reason
+  data_type: string
+- name: is_current
+  data_type: boolean
+- name: departure_reassignment_flag
+  data_type: long
+  sql: case when end_reason = 'Advisor Departed' then 1 else 0 end

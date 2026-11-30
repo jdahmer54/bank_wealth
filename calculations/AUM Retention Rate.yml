@@ -1,0 +1,7 @@
+unique_name: AUM Retention Rate
+object_type: metric_calc
+label: AUM Retention Rate
+description: Current investable assets of departure-affected clients / their assets before the departure.
+expression: CASE WHEN ISEMPTY([Measures].[AUM at Departure]) OR [Measures].[AUM at Departure] = 0 THEN NULL ELSE [Measures].[AUM
+  Current After Departure] / [Measures].[AUM at Departure] END
+format: percent

@@ -1,0 +1,19 @@
+unique_name: dim_branch
+object_type: dataset
+label: dim_branch
+description: Banking centres, investment-advisor offices and private wealth offices; FK region_id.
+connection_id: Connection - Wealth Growth
+table: dim_branch
+columns:
+- name: branch_id
+  data_type: long
+- name: branch_name
+  data_type: string
+- name: branch_type
+  data_type: string
+- name: business_line
+  data_type: string
+- name: branch_location
+  data_type: string
+- name: region_id
+  data_type: long

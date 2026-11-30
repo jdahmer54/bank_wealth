@@ -1,0 +1,7 @@
+unique_name: Investable Assets Prior Year
+object_type: metric_calc
+label: Investable Assets Prior Year
+description: Investable Assets for the same period one fiscal year earlier (ParallelPeriod on the Fiscal Calendar).
+expression: CASE WHEN ISEMPTY([Measures].[Investable Assets]) THEN NULL ELSE (ParallelPeriod([Date Dimension].[Fiscal Calendar].[Fiscal
+  Year], 1, [Date Dimension].[Fiscal Calendar].CurrentMember), [Measures].[Investable Assets]) END
+format: $#,##0

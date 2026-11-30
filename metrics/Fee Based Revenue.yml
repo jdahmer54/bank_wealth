@@ -1,0 +1,9 @@
+unique_name: Fee Based Revenue
+object_type: metric
+label: Fee Based Revenue
+description: Fee revenue on fee-based assets.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_client_month
+column: fee_based_revenue

@@ -1,0 +1,17 @@
+unique_name: dim_flow_type
+object_type: dataset
+label: dim_flow_type
+description: Asset-flow types; counts_toward_nna marks external flows that make up Net New Assets.
+connection_id: Connection - Wealth Growth
+table: dim_flow_type
+columns:
+- name: flow_type_id
+  data_type: long
+- name: flow_type_name
+  data_type: string
+- name: flow_direction
+  data_type: string
+- name: counts_toward_nna
+  data_type: boolean
+- name: nna_sign
+  data_type: int

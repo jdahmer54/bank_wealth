@@ -1,0 +1,9 @@
+unique_name: Client Households
+object_type: metric
+label: Client Households
+description: Distinct client households (all-time, from the client master).
+calculation_method: count distinct
+format: '#,##0'
+unrelated_dimensions_handling: repeat
+dataset: dim_client
+column: client_id

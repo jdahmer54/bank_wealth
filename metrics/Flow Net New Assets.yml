@@ -1,0 +1,9 @@
+unique_name: Flow Net New Assets
+object_type: metric
+label: Flow Net New Assets
+description: Signed NNA contribution of each flow (reconciles to Net New Assets).
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_asset_flow
+column: nna_amount

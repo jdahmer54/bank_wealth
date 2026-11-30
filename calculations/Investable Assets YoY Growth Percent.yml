@@ -1,0 +1,8 @@
+unique_name: Investable Assets YoY Growth Percent
+object_type: metric_calc
+label: Investable Assets YoY Growth Percent
+description: Investable Assets vs the same period last fiscal year, as a percent.
+expression: CASE WHEN ISEMPTY([Measures].[Investable Assets Prior Year]) OR [Measures].[Investable Assets Prior Year] = 0
+  THEN NULL ELSE ([Measures].[Investable Assets] - [Measures].[Investable Assets Prior Year]) / ABS([Measures].[Investable
+  Assets Prior Year]) END
+format: percent

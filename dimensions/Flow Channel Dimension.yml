@@ -1,0 +1,20 @@
+unique_name: Flow Channel Dimension
+object_type: dimension
+label: Flow Channel Dimension
+description: 'Channel a flow came through: Advisor, Digital, Branch.'
+is_degenerate: true
+hierarchies:
+- unique_name: Flow Channel
+  label: Flow Channel
+  description: Single-level flow channel.
+  folder: Flow Attributes
+  levels:
+  - unique_name: Flow Channel
+level_attributes:
+- unique_name: Flow Channel
+  label: Flow Channel
+  description: Advisor, Digital or Branch.
+  dataset: fact_asset_flow
+  key_columns:
+  - flow_channel
+  name_column: flow_channel

@@ -1,0 +1,8 @@
+unique_name: RRSP Contributions YoY Growth Percent
+object_type: metric_calc
+label: RRSP Contributions YoY Growth Percent
+description: RRSP Contributions vs the same period last fiscal year, as a percent.
+expression: CASE WHEN ISEMPTY([Measures].[RRSP Contributions Prior Year]) OR [Measures].[RRSP Contributions Prior Year] =
+  0 THEN NULL ELSE ([Measures].[RRSP Contributions] - [Measures].[RRSP Contributions Prior Year]) / ABS([Measures].[RRSP Contributions
+  Prior Year]) END
+format: percent

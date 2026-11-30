@@ -1,0 +1,9 @@
+unique_name: Advisor Count
+object_type: metric
+label: Advisor Count
+description: Distinct dedicated advisors serving clients in the period.
+calculation_method: count distinct
+format: '#,##0'
+unrelated_dimensions_handling: repeat
+dataset: fact_client_month
+column: counted_advisor_id

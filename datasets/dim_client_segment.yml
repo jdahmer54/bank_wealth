@@ -1,0 +1,24 @@
+unique_name: dim_client_segment
+object_type: dataset
+label: dim_client_segment
+description: Conformed client-segment lookup (query dataset) with sort order and tier.
+connection_id: Connection - Wealth Growth
+sql: |
+  SELECT 'Retail' AS client_segment, 1 AS segment_sort, 'Mass Market' AS segment_tier
+  UNION ALL SELECT 'Imperial Service', 2, 'Advised'
+  UNION ALL SELECT 'Wood Gundy', 3, 'Advised'
+  UNION ALL SELECT 'Private Wealth', 4, 'Private'
+dialects:
+- dialect: DatabricksSQL
+  sql: |
+    SELECT 'Retail' AS client_segment, 1 AS segment_sort, 'Mass Market' AS segment_tier
+    UNION ALL SELECT 'Imperial Service', 2, 'Advised'
+    UNION ALL SELECT 'Wood Gundy', 3, 'Advised'
+    UNION ALL SELECT 'Private Wealth', 4, 'Private'
+columns:
+- name: client_segment
+  data_type: string
+- name: segment_sort
+  data_type: int
+- name: segment_tier
+  data_type: string

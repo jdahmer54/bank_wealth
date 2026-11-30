@@ -1,0 +1,85 @@
+unique_name: fact_client_month
+object_type: dataset
+label: fact_client_month
+description: Client x month-end periodic snapshot (query dataset over the physical table) adding the crossed-$250K-this-fiscal-year
+  flag and count helpers. Balances semi-additive; flows additive.
+connection_id: Connection - Wealth Growth
+sql: |
+  SELECT f.*,
+         CASE WHEN f.is_active THEN 1 ELSE 0 END AS active_client_flag,
+         CASE WHEN f.has_dedicated_advisor AND f.is_active THEN 1 ELSE 0 END AS advised_client_flag,
+         CASE WHEN f.advisor_id = -1 THEN NULL ELSE f.advisor_id END AS counted_advisor_id,
+         p.investable_assets AS prior_fy_end_investable_assets,
+         CASE WHEN f.investable_assets >= 250000 AND COALESCE(p.investable_assets, 0) < 250000 THEN 1 ELSE 0 END
+           AS crossed_250k_this_fy_flag
+  FROM se_library.wealth_growth.fact_client_month f
+  JOIN se_library.wealth_growth.dim_date d ON d.date_key = f.snapshot_date_key
+  LEFT JOIN se_library.wealth_growth.fact_client_month p
+    ON p.client_id = f.client_id AND p.snapshot_date_key = (d.fiscal_year - 1) * 10000 + 1031
+dialects:
+- dialect: DatabricksSQL
+  sql: |
+    SELECT f.*,
+           CASE WHEN f.is_active THEN 1 ELSE 0 END AS active_client_flag,
+           CASE WHEN f.has_dedicated_advisor AND f.is_active THEN 1 ELSE 0 END AS advised_client_flag,
+           CASE WHEN f.advisor_id = -1 THEN NULL ELSE f.advisor_id END AS counted_advisor_id,
+           p.investable_assets AS prior_fy_end_investable_assets,
+           CASE WHEN f.investable_assets >= 250000 AND COALESCE(p.investable_assets, 0) < 250000 THEN 1 ELSE 0 END
+             AS crossed_250k_this_fy_flag
+    FROM se_library.wealth_growth.fact_client_month f
+    JOIN se_library.wealth_growth.dim_date d ON d.date_key = f.snapshot_date_key
+    LEFT JOIN se_library.wealth_growth.fact_client_month p
+      ON p.client_id = f.client_id AND p.snapshot_date_key = (d.fiscal_year - 1) * 10000 + 1031
+columns:
+- name: snapshot_date_key
+  data_type: long
+- name: client_id
+  data_type: long
+- name: advisor_id
+  data_type: long
+- name: branch_id
+  data_type: long
+- name: client_segment
+  data_type: string
+- name: has_dedicated_advisor
+  data_type: boolean
+- name: fee_based_aum
+  data_type: decimal(18,2)
+- name: transactional_assets
+  data_type: decimal(18,2)
+- name: deposit_gic_balance
+  data_type: decimal(18,2)
+- name: investable_assets
+  data_type: decimal(18,2)
+- name: loan_balance
+  data_type: decimal(18,2)
+- name: gross_inflows
+  data_type: decimal(18,2)
+- name: gross_outflows
+  data_type: decimal(18,2)
+- name: net_new_assets
+  data_type: decimal(18,2)
+- name: market_change
+  data_type: decimal(18,2)
+- name: fee_based_revenue
+  data_type: decimal(18,2)
+- name: transactional_revenue
+  data_type: decimal(18,2)
+- name: net_interest_revenue
+  data_type: decimal(18,2)
+- name: total_revenue
+  data_type: decimal(18,2)
+- name: product_count
+  data_type: int
+- name: is_active
+  data_type: boolean
+- name: active_client_flag
+  data_type: long
+- name: advised_client_flag
+  data_type: long
+- name: counted_advisor_id
+  data_type: long
+- name: prior_fy_end_investable_assets
+  data_type: decimal(18,2)
+- name: crossed_250k_this_fy_flag
+  data_type: long

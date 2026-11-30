@@ -1,0 +1,9 @@
+unique_name: Net New Assets
+object_type: metric
+label: Net New Assets
+description: External inflows minus external outflows (contributions + transfers in - withdrawals - transfers out).
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_client_month
+column: net_new_assets

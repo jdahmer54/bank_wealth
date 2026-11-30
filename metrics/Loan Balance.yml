@@ -1,0 +1,13 @@
+unique_name: Loan Balance
+object_type: metric
+label: Loan Balance
+description: Mortgage and HELOC balances at month-end.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+  - fact_client_month_Date_Dimension
+dataset: fact_client_month
+column: loan_balance

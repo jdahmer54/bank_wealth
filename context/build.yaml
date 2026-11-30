@@ -1,0 +1,22 @@
+# Effective build config reconstructed from the caller prompt + derivations
+inputs:
+  use_case: ./use_case.md
+  ddl: ./ddl.sql
+  erd: ./erd.mmd
+  data_source:
+    data_profile_yaml: ./data_profile.yaml
+  nlqs: ./use_case.md (Brief NLQs section)
+output_dir: ./wealth_growth
+unrelated_dimension_handling: repeat
+warehouse: Databricks
+database: se_library
+schema: wealth_growth
+model_unique_name: wealth_growth
+catalog_unique_name: wealth_growth_catalog
+currency: CAD
+time_window: fiscal
+use_cases_covered: all
+use_cases_excluded: []
+semi_additive_default: last_non_empty
+mode: programmatic
+on_uncertain: fail

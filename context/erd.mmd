@@ -1,0 +1,153 @@
+erDiagram
+    dim_date {
+        bigint date_key PK
+        date full_date
+        int calendar_year
+        int calendar_quarter
+        int calendar_month
+        string month_name
+        string year_month
+        int day_of_month
+        string day_of_week
+        int fiscal_year
+        string fiscal_year_label
+        int fiscal_quarter
+        string fiscal_quarter_label
+        int fiscal_month
+        boolean is_month_end
+        boolean is_rrsp_season
+        boolean is_tfsa_new_room_month
+    }
+    dim_region {
+        bigint region_id PK
+        string region_name
+        string province
+        string region_group
+    }
+    dim_branch {
+        bigint branch_id PK
+        string branch_name
+        string branch_type
+        string business_line
+        string branch_location
+        bigint region_id FK
+    }
+    dim_advisor {
+        bigint advisor_id PK
+        string advisor_name
+        string advisor_role
+        string business_line
+        bigint branch_id FK
+        date hire_date
+        date departure_date
+        string departure_destination
+        string advisor_status
+        double tenure_years
+        string tenure_band
+    }
+    dim_product {
+        bigint product_id PK
+        string product_name
+        string product_category
+        string product_line
+        string revenue_type
+        boolean is_investment
+    }
+    dim_flow_type {
+        bigint flow_type_id PK
+        string flow_type_name
+        string flow_direction
+        boolean counts_toward_nna
+        int nna_sign
+    }
+    dim_client {
+        bigint client_id PK
+        string client_code
+        string age_band
+        string life_stage
+        string primary_channel
+        bigint home_branch_id FK
+        date client_since_date
+        boolean acquired_in_window
+        string segment_at_window_start
+        string onboarding_segment
+        string current_segment
+        bigint upgrade_date_key FK
+        string client_status
+    }
+    dim_account {
+        bigint account_id PK
+        bigint client_id FK
+        bigint product_id FK
+        string registration_type
+        date open_date
+        date close_date
+        string account_status
+        string open_channel
+    }
+    fact_client_month {
+        bigint snapshot_date_key PK,FK
+        bigint client_id PK,FK
+        bigint advisor_id FK
+        bigint branch_id FK
+        string client_segment
+        boolean has_dedicated_advisor
+        decimal fee_based_aum
+        decimal transactional_assets
+        decimal deposit_gic_balance
+        decimal investable_assets
+        decimal loan_balance
+        decimal gross_inflows
+        decimal gross_outflows
+        decimal net_new_assets
+        decimal market_change
+        decimal fee_based_revenue
+        decimal transactional_revenue
+        decimal net_interest_revenue
+        decimal total_revenue
+        int product_count
+        boolean is_active
+    }
+    fact_asset_flow {
+        bigint flow_id PK
+        bigint flow_date_key FK
+        bigint client_id FK
+        bigint account_id FK
+        bigint advisor_id FK
+        bigint branch_id FK
+        bigint flow_type_id FK
+        string registration_type
+        string flow_channel
+        string client_segment
+        decimal amount
+        decimal nna_amount
+    }
+    fact_advisor_assignment {
+        bigint assignment_id PK
+        bigint client_id FK
+        bigint advisor_id FK
+        bigint start_date_key
+        bigint end_date_key FK
+        string start_reason
+        string end_reason
+        boolean is_current
+    }
+    dim_region ||--o{ dim_branch : "region_id"
+    dim_branch ||--o{ dim_advisor : "branch_id"
+    dim_branch ||--o{ dim_client : "home_branch_id"
+    dim_date ||--o{ dim_client : "upgrade_date_key"
+    dim_client ||--o{ dim_account : "client_id"
+    dim_product ||--o{ dim_account : "product_id"
+    dim_date ||--o{ fact_client_month : "snapshot_date_key"
+    dim_client ||--o{ fact_client_month : "client_id"
+    dim_advisor ||--o{ fact_client_month : "advisor_id"
+    dim_branch ||--o{ fact_client_month : "branch_id"
+    dim_date ||--o{ fact_asset_flow : "flow_date_key"
+    dim_client ||--o{ fact_asset_flow : "client_id"
+    dim_account ||--o{ fact_asset_flow : "account_id"
+    dim_advisor ||--o{ fact_asset_flow : "advisor_id"
+    dim_branch ||--o{ fact_asset_flow : "branch_id"
+    dim_flow_type ||--o{ fact_asset_flow : "flow_type_id"
+    dim_client ||--o{ fact_advisor_assignment : "client_id"
+    dim_advisor ||--o{ fact_advisor_assignment : "advisor_id"
+    dim_date ||--o{ fact_advisor_assignment : "end_date_key"

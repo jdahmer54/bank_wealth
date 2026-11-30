@@ -1,0 +1,299 @@
+unique_name: wealth_growth
+object_type: model
+label: Wealth Growth
+description: 'Advised wealth franchise: net new assets by region and segment, AUM and revenue mix, advisor tenure economics,
+  retail clients ready for advice, upgrade predictors and advisor-departure leakage. Fiscal year Nov-Oct; amounts CAD.'
+visible: true
+relationships:
+- unique_name: fact_client_month_Date_Dimension
+  from:
+    dataset: fact_client_month
+    join_columns:
+    - snapshot_date_key
+  to:
+    dimension: Date Dimension
+    level: Day
+- unique_name: fact_client_month_Client
+  from:
+    dataset: fact_client_month
+    join_columns:
+    - client_id
+  to:
+    dimension: Client Dimension
+    level: Client
+- unique_name: fact_client_month_Advisor
+  from:
+    dataset: fact_client_month
+    join_columns:
+    - advisor_id
+  to:
+    dimension: Advisor Dimension
+    level: Advisor
+- unique_name: fact_client_month_Branch
+  from:
+    dataset: fact_client_month
+    join_columns:
+    - branch_id
+  to:
+    dimension: Branch Dimension
+    level: Branch
+- unique_name: fact_client_month_Segment
+  from:
+    dataset: fact_client_month
+    join_columns:
+    - client_segment
+  to:
+    dimension: Client Segment Dimension
+    level: Segment
+- unique_name: fact_asset_flow_Date_Dimension
+  from:
+    dataset: fact_asset_flow
+    join_columns:
+    - flow_date_key
+  to:
+    dimension: Date Dimension
+    level: Day
+- unique_name: fact_asset_flow_Client
+  from:
+    dataset: fact_asset_flow
+    join_columns:
+    - client_id
+  to:
+    dimension: Client Dimension
+    level: Client
+- unique_name: fact_asset_flow_Advisor
+  from:
+    dataset: fact_asset_flow
+    join_columns:
+    - advisor_id
+  to:
+    dimension: Advisor Dimension
+    level: Advisor
+- unique_name: fact_asset_flow_Branch
+  from:
+    dataset: fact_asset_flow
+    join_columns:
+    - branch_id
+  to:
+    dimension: Branch Dimension
+    level: Branch
+- unique_name: fact_asset_flow_Segment
+  from:
+    dataset: fact_asset_flow
+    join_columns:
+    - client_segment
+  to:
+    dimension: Client Segment Dimension
+    level: Segment
+- unique_name: fact_asset_flow_Flow_Type
+  from:
+    dataset: fact_asset_flow
+    join_columns:
+    - flow_type_id
+  to:
+    dimension: Flow Type Dimension
+    level: Flow Type Name
+- unique_name: fact_asset_flow_Account
+  from:
+    dataset: fact_asset_flow
+    join_columns:
+    - account_id
+  to:
+    dimension: Account Dimension
+    level: Account
+- unique_name: fact_departure_impact_Date_Dimension
+  from:
+    dataset: fact_departure_impact
+    join_columns:
+    - departure_date_key
+  to:
+    dimension: Date Dimension
+    level: Day
+- unique_name: fact_departure_impact_Client
+  from:
+    dataset: fact_departure_impact
+    join_columns:
+    - client_id
+  to:
+    dimension: Client Dimension
+    level: Client
+- unique_name: fact_departure_impact_Departed_Advisor
+  from:
+    dataset: fact_departure_impact
+    join_columns:
+    - departed_advisor_id
+  to:
+    dimension: Advisor Dimension
+    level: Advisor
+  role_play: Departed {0}
+- unique_name: fact_departure_impact_Branch
+  from:
+    dataset: fact_departure_impact
+    join_columns:
+    - branch_id
+  to:
+    dimension: Branch Dimension
+    level: Branch
+- unique_name: fact_advisor_assignment_Start_Date
+  from:
+    dataset: fact_advisor_assignment
+    join_columns:
+    - start_date_key
+  to:
+    dimension: Date Dimension
+    level: Day
+  role_play: Assignment Start {0}
+- unique_name: fact_advisor_assignment_End_Date
+  from:
+    dataset: fact_advisor_assignment
+    join_columns:
+    - end_date_key
+  to:
+    dimension: Date Dimension
+    level: Day
+  role_play: Assignment End {0}
+- unique_name: fact_advisor_assignment_Client
+  from:
+    dataset: fact_advisor_assignment
+    join_columns:
+    - client_id
+  to:
+    dimension: Client Dimension
+    level: Client
+- unique_name: fact_advisor_assignment_Advisor
+  from:
+    dataset: fact_advisor_assignment
+    join_columns:
+    - advisor_id
+  to:
+    dimension: Advisor Dimension
+    level: Advisor
+- unique_name: dim_client_Client
+  from:
+    dataset: dim_client
+    join_columns:
+    - client_id
+  to:
+    dimension: Client Dimension
+    level: Client
+- unique_name: dim_account_Account
+  from:
+    dataset: dim_account
+    join_columns:
+    - account_id
+  to:
+    dimension: Account Dimension
+    level: Account
+- unique_name: dim_account_Client
+  from:
+    dataset: dim_account
+    join_columns:
+    - client_id
+  to:
+    dimension: Client Dimension
+    level: Client
+dimensions:
+- Flow Channel Dimension
+metrics:
+- unique_name: Investable Assets
+  folder: Assets
+- unique_name: Fee Based AUM
+  folder: Assets
+- unique_name: Transactional Assets
+  folder: Assets
+- unique_name: Deposit and GIC Balance
+  folder: Assets
+- unique_name: Loan Balance
+  folder: Assets
+- unique_name: Active Clients
+  folder: Clients
+- unique_name: Advised Clients
+  folder: Clients
+- unique_name: Clients Crossed 250K This FY
+  folder: Clients
+- unique_name: Advisor Count
+  folder: Clients
+- unique_name: Net New Assets
+  folder: Flows
+- unique_name: Gross Inflows
+  folder: Flows
+- unique_name: Gross Outflows
+  folder: Flows
+- unique_name: Market Change
+  folder: Flows
+- unique_name: Fee Based Revenue
+  folder: Revenue
+- unique_name: Transactional Revenue
+  folder: Revenue
+- unique_name: Net Interest Revenue
+  folder: Revenue
+- unique_name: Total Revenue
+  folder: Revenue
+- unique_name: Flow Amount
+  folder: Asset Flows
+- unique_name: Flow Net New Assets
+  folder: Asset Flows
+- unique_name: Flow Count
+  folder: Asset Flows
+- unique_name: Contributions
+  folder: Asset Flows
+- unique_name: RRSP Contributions
+  folder: Asset Flows
+- unique_name: External Transfers In
+  folder: Asset Flows
+- unique_name: Withdrawals
+  folder: Asset Flows
+- unique_name: External Transfers Out
+  folder: Asset Flows
+- unique_name: Post Departure Transfers Out
+  folder: Asset Flows
+- unique_name: AUM at Departure
+  folder: Advisor Departures
+- unique_name: AUM Current After Departure
+  folder: Advisor Departures
+- unique_name: Departure Affected Clients
+  folder: Advisor Departures
+- unique_name: Departure Reassignments
+  folder: Advisor Departures
+- unique_name: Advisor Assignments
+  folder: Clients
+- unique_name: Client Households
+  folder: Clients
+- unique_name: Upgraded Clients
+  folder: Clients
+- unique_name: Account Count
+  folder: Accounts
+- unique_name: Open Accounts
+  folder: Accounts
+- unique_name: Net New Assets Prior Year
+  folder: Time Relative
+- unique_name: Net New Assets YoY Growth Percent
+  folder: Time Relative
+- unique_name: Total Revenue Prior Year
+  folder: Time Relative
+- unique_name: Total Revenue YoY Growth Percent
+  folder: Time Relative
+- unique_name: Investable Assets Prior Year
+  folder: Time Relative
+- unique_name: Investable Assets YoY Growth Percent
+  folder: Time Relative
+- unique_name: RRSP Contributions Prior Year
+  folder: Time Relative
+- unique_name: RRSP Contributions YoY Growth Percent
+  folder: Time Relative
+- unique_name: Net New Assets Fiscal YTD
+  folder: Time Relative
+- unique_name: Total Revenue Fiscal YTD
+  folder: Time Relative
+- unique_name: Fee Based Revenue Share
+  folder: Ratios
+- unique_name: Fee Based AUM Share
+  folder: Ratios
+- unique_name: AUM Retention Rate
+  folder: Ratios
+- unique_name: Upgrade Rate
+  folder: Ratios
+- unique_name: Average Assets per Active Client
+  folder: Ratios
+- unique_name: Revenue to AUM Ratio
+  folder: Ratios

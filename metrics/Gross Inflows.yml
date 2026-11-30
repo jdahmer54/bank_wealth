@@ -1,0 +1,9 @@
+unique_name: Gross Inflows
+object_type: metric
+label: Gross Inflows
+description: Contributions plus external transfers in.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_client_month
+column: gross_inflows

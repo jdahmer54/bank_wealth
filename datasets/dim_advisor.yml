@@ -1,0 +1,29 @@
+unique_name: dim_advisor
+object_type: dataset
+label: dim_advisor
+description: Advisors incl. departures; advisor_id -1 = No Dedicated Advisor (unknown member).
+connection_id: Connection - Wealth Growth
+table: dim_advisor
+columns:
+- name: advisor_id
+  data_type: long
+- name: advisor_name
+  data_type: string
+- name: advisor_role
+  data_type: string
+- name: business_line
+  data_type: string
+- name: branch_id
+  data_type: long
+- name: hire_date
+  data_type: date
+- name: departure_date
+  data_type: date
+- name: departure_destination
+  data_type: string
+- name: advisor_status
+  data_type: string
+- name: tenure_years
+  data_type: double
+- name: tenure_band
+  data_type: string

@@ -1,0 +1,9 @@
+unique_name: External Transfers Out
+object_type: metric
+label: External Transfers Out
+description: Assets transferred out to other institutions.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_asset_flow
+column: transfer_out_amount

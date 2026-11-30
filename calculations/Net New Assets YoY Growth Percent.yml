@@ -1,0 +1,8 @@
+unique_name: Net New Assets YoY Growth Percent
+object_type: metric_calc
+label: Net New Assets YoY Growth Percent
+description: Net New Assets vs the same period last fiscal year, as a percent.
+expression: CASE WHEN ISEMPTY([Measures].[Net New Assets Prior Year]) OR [Measures].[Net New Assets Prior Year] = 0 THEN NULL
+  ELSE ([Measures].[Net New Assets] - [Measures].[Net New Assets Prior Year]) / ABS([Measures].[Net New Assets Prior Year])
+  END
+format: percent

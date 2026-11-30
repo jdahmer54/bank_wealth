@@ -1,0 +1,9 @@
+unique_name: Gross Outflows
+object_type: metric
+label: Gross Outflows
+description: Withdrawals plus external transfers out.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_client_month
+column: gross_outflows

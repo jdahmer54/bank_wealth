@@ -1,0 +1,7 @@
+unique_name: Fee Based AUM Share
+object_type: metric_calc
+label: Fee Based AUM Share
+description: Fee-based AUM as a share of investable assets.
+expression: CASE WHEN ISEMPTY([Measures].[Investable Assets]) OR [Measures].[Investable Assets] = 0 THEN NULL ELSE [Measures].[Fee
+  Based AUM] / [Measures].[Investable Assets] END
+format: percent

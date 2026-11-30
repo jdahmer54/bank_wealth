@@ -1,0 +1,116 @@
+unique_name: Account Dimension
+object_type: dimension
+label: Account Dimension
+description: 'Accounts rolled up by product: Product Line > Product Category > Product > Account, and by registration type
+  (RRSP / TFSA / Non-Registered).'
+type: standard
+hierarchies:
+- unique_name: Account by Product
+  label: Account by Product
+  description: Product Line > Product Category > Product > Account.
+  folder: Account Attributes
+  levels:
+  - unique_name: Product Line
+  - unique_name: Product Category
+  - unique_name: Product
+    secondary_attributes:
+    - unique_name: Revenue Type
+      label: Revenue Type
+      description: Fee-Based, Transactional or Net Interest.
+      dataset: dim_product
+      folder: Account Attributes
+      key_columns:
+      - revenue_type
+      name_column: revenue_type
+    - unique_name: Is Investment Product
+      label: Is Investment Product
+      description: True for investment products.
+      dataset: dim_product
+      folder: Account Attributes
+      key_columns:
+      - is_investment
+      name_column: is_investment
+  - unique_name: Account
+    secondary_attributes:
+    - unique_name: Account Status
+      label: Account Status
+      description: Open or Closed.
+      dataset: dim_account
+      folder: Account Attributes
+      key_columns:
+      - account_status
+      name_column: account_status
+      associated_hierarchy: Account by Product
+    - unique_name: Open Channel
+      label: Open Channel
+      description: Channel the account was opened through.
+      dataset: dim_account
+      folder: Account Attributes
+      key_columns:
+      - open_channel
+      name_column: open_channel
+      associated_hierarchy: Account by Product
+    - unique_name: Account Open Date
+      label: Account Open Date
+      description: Account open date.
+      dataset: dim_account
+      folder: Account Attributes
+      key_columns:
+      - open_date
+      name_column: open_date
+      associated_hierarchy: Account by Product
+- unique_name: Account by Registration
+  label: Account by Registration
+  description: Registration Type > Account.
+  folder: Account Attributes
+  levels:
+  - unique_name: Registration Type
+  - unique_name: Account
+level_attributes:
+- unique_name: Product Line
+  label: Product Line
+  description: Banking, Lending, Investments.
+  dataset: dim_product
+  key_columns:
+  - product_line
+  name_column: product_line
+- unique_name: Product Category
+  label: Product Category
+  description: Product category within the line.
+  dataset: dim_product
+  key_columns:
+  - product_line
+  - product_category
+  name_column: product_category
+- unique_name: Product
+  label: Product
+  description: Product name.
+  dataset: dim_product
+  key_columns:
+  - product_id
+  name_column: product_name
+  sort_column: product_name
+  is_unique_key: true
+- unique_name: Registration Type
+  label: Registration Type
+  description: RRSP, TFSA, Non-Registered, Not Applicable.
+  dataset: dim_account
+  key_columns:
+  - registration_type
+  name_column: registration_type
+- unique_name: Account
+  label: Account
+  description: Account identifier.
+  dataset: dim_account
+  key_columns:
+  - account_id
+  name_column: account_id
+  is_unique_key: true
+relationships:
+- from:
+    dataset: dim_account
+    join_columns:
+    - product_id
+  to:
+    level: Product
+  type: snowflake

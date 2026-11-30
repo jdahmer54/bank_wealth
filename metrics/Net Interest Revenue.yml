@@ -1,0 +1,9 @@
+unique_name: Net Interest Revenue
+object_type: metric
+label: Net Interest Revenue
+description: Spread revenue on deposits and loans.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_client_month
+column: net_interest_revenue

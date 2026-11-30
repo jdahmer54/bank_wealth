@@ -1,0 +1,101 @@
+unique_name: dim_client
+object_type: dataset
+label: dim_client
+description: Client households enriched (query dataset) with product-holding flags, upgrade flag and advisor-departure exposure.
+  Also a fact for client counts and upgrade rate.
+connection_id: Connection - Wealth Growth
+sql: |
+  SELECT c.client_id, c.client_code, c.age_band, c.life_stage, c.primary_channel, c.home_branch_id,
+         c.client_since_date, c.acquired_in_window, c.segment_at_window_start, c.onboarding_segment,
+         c.current_segment, c.upgrade_date_key, c.client_status,
+         CASE WHEN h.mp = 1 THEN 'Yes' ELSE 'No' END AS has_managed_portfolio,
+         CASE WHEN h.trav = 1 THEN 'Yes' ELSE 'No' END AS has_premium_travel_card,
+         CASE WHEN h.mort = 1 THEN 'Yes' ELSE 'No' END AS has_mortgage,
+         CASE WHEN h.mp = 1 AND h.trav = 1 THEN 'Managed Portfolio + Premium Travel Card'
+              WHEN h.mp = 1 THEN 'Managed Portfolio only'
+              WHEN h.trav = 1 THEN 'Premium Travel Card only'
+              ELSE 'Neither' END AS upgrade_predictor_bundle,
+         CASE WHEN d.client_id IS NOT NULL THEN 'Yes' ELSE 'No' END AS affected_by_advisor_departure,
+         d.first_departure_date_key,
+         CASE WHEN c.current_segment <> c.onboarding_segment THEN 1 ELSE 0 END AS is_upgraded_flag
+  FROM se_library.wealth_growth.dim_client c
+  LEFT JOIN (
+    SELECT client_id,
+           MAX(CASE WHEN product_id = 11 THEN 1 ELSE 0 END) AS mp,
+           MAX(CASE WHEN product_id = 5 THEN 1 ELSE 0 END) AS trav,
+           MAX(CASE WHEN product_id = 6 THEN 1 ELSE 0 END) AS mort
+    FROM se_library.wealth_growth.dim_account GROUP BY client_id
+  ) h ON h.client_id = c.client_id
+  LEFT JOIN (
+    SELECT client_id, MIN(end_date_key) AS first_departure_date_key
+    FROM se_library.wealth_growth.fact_advisor_assignment WHERE end_reason = 'Advisor Departed' GROUP BY client_id
+  ) d ON d.client_id = c.client_id
+dialects:
+- dialect: DatabricksSQL
+  sql: |
+    SELECT c.client_id, c.client_code, c.age_band, c.life_stage, c.primary_channel, c.home_branch_id,
+           c.client_since_date, c.acquired_in_window, c.segment_at_window_start, c.onboarding_segment,
+           c.current_segment, c.upgrade_date_key, c.client_status,
+           CASE WHEN h.mp = 1 THEN 'Yes' ELSE 'No' END AS has_managed_portfolio,
+           CASE WHEN h.trav = 1 THEN 'Yes' ELSE 'No' END AS has_premium_travel_card,
+           CASE WHEN h.mort = 1 THEN 'Yes' ELSE 'No' END AS has_mortgage,
+           CASE WHEN h.mp = 1 AND h.trav = 1 THEN 'Managed Portfolio + Premium Travel Card'
+                WHEN h.mp = 1 THEN 'Managed Portfolio only'
+                WHEN h.trav = 1 THEN 'Premium Travel Card only'
+                ELSE 'Neither' END AS upgrade_predictor_bundle,
+           CASE WHEN d.client_id IS NOT NULL THEN 'Yes' ELSE 'No' END AS affected_by_advisor_departure,
+           d.first_departure_date_key,
+           CASE WHEN c.current_segment <> c.onboarding_segment THEN 1 ELSE 0 END AS is_upgraded_flag
+    FROM se_library.wealth_growth.dim_client c
+    LEFT JOIN (
+      SELECT client_id,
+             MAX(CASE WHEN product_id = 11 THEN 1 ELSE 0 END) AS mp,
+             MAX(CASE WHEN product_id = 5 THEN 1 ELSE 0 END) AS trav,
+             MAX(CASE WHEN product_id = 6 THEN 1 ELSE 0 END) AS mort
+      FROM se_library.wealth_growth.dim_account GROUP BY client_id
+    ) h ON h.client_id = c.client_id
+    LEFT JOIN (
+      SELECT client_id, MIN(end_date_key) AS first_departure_date_key
+      FROM se_library.wealth_growth.fact_advisor_assignment WHERE end_reason = 'Advisor Departed' GROUP BY client_id
+    ) d ON d.client_id = c.client_id
+columns:
+- name: client_id
+  data_type: long
+- name: client_code
+  data_type: string
+- name: age_band
+  data_type: string
+- name: life_stage
+  data_type: string
+- name: primary_channel
+  data_type: string
+- name: home_branch_id
+  data_type: long
+- name: client_since_date
+  data_type: date
+- name: acquired_in_window
+  data_type: boolean
+- name: segment_at_window_start
+  data_type: string
+- name: onboarding_segment
+  data_type: string
+- name: current_segment
+  data_type: string
+- name: upgrade_date_key
+  data_type: long
+- name: client_status
+  data_type: string
+- name: has_managed_portfolio
+  data_type: string
+- name: has_premium_travel_card
+  data_type: string
+- name: has_mortgage
+  data_type: string
+- name: upgrade_predictor_bundle
+  data_type: string
+- name: affected_by_advisor_departure
+  data_type: string
+- name: first_departure_date_key
+  data_type: long
+- name: is_upgraded_flag
+  data_type: long

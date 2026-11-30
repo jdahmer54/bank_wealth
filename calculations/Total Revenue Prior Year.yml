@@ -1,0 +1,7 @@
+unique_name: Total Revenue Prior Year
+object_type: metric_calc
+label: Total Revenue Prior Year
+description: Total Revenue for the same period one fiscal year earlier (ParallelPeriod on the Fiscal Calendar).
+expression: CASE WHEN ISEMPTY([Measures].[Total Revenue]) THEN NULL ELSE (ParallelPeriod([Date Dimension].[Fiscal Calendar].[Fiscal
+  Year], 1, [Date Dimension].[Fiscal Calendar].CurrentMember), [Measures].[Total Revenue]) END
+format: $#,##0

@@ -1,0 +1,9 @@
+unique_name: Transactional Revenue
+object_type: metric
+label: Transactional Revenue
+description: Commission / transactional revenue on brokerage assets.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_client_month
+column: transactional_revenue

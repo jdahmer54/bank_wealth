@@ -1,0 +1,13 @@
+unique_name: Transactional Assets
+object_type: metric
+label: Transactional Assets
+description: Assets in transactional / brokerage accounts at month-end.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+  - fact_client_month_Date_Dimension
+dataset: fact_client_month
+column: transactional_assets

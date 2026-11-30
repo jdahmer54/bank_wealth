@@ -1,0 +1,39 @@
+unique_name: Flow Type Dimension
+object_type: dimension
+label: Flow Type Dimension
+description: Asset-flow type grouped by direction; external flows count toward Net New Assets.
+type: standard
+hierarchies:
+- unique_name: Flow Type
+  label: Flow Type
+  description: Flow Direction > Flow Type.
+  folder: Flow Attributes
+  levels:
+  - unique_name: Flow Direction
+  - unique_name: Flow Type Name
+    secondary_attributes:
+    - unique_name: Counts Toward NNA
+      label: Counts Toward NNA
+      description: True for external flows included in Net New Assets.
+      dataset: dim_flow_type
+      folder: Flow Attributes
+      key_columns:
+      - counts_toward_nna
+      name_column: counts_toward_nna
+level_attributes:
+- unique_name: Flow Direction
+  label: Flow Direction
+  description: Inflow, Outflow, Internal.
+  dataset: dim_flow_type
+  key_columns:
+  - flow_direction
+  name_column: flow_direction
+- unique_name: Flow Type Name
+  label: Flow Type
+  description: Contribution, External Transfer In, Withdrawal, External Transfer Out, Internal Transfer.
+  dataset: dim_flow_type
+  key_columns:
+  - flow_type_id
+  name_column: flow_type_name
+  sort_column: flow_type_id
+  is_unique_key: true

@@ -1,0 +1,9 @@
+unique_name: AUM Current After Departure
+object_type: metric
+label: AUM Current After Departure
+description: Investable assets of departure-affected clients at the latest snapshot.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_departure_impact
+column: aum_current

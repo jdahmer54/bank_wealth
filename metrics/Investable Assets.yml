@@ -1,0 +1,13 @@
+unique_name: Investable Assets
+object_type: metric
+label: Investable Assets
+description: AUM / investable assets (fee-based + transactional + deposits & GICs) at month-end; last value over time.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+  - fact_client_month_Date_Dimension
+dataset: fact_client_month
+column: investable_assets

@@ -1,0 +1,30 @@
+unique_name: Client Segment Dimension
+object_type: dimension
+label: Client Segment Dimension
+description: Client segment as of the snapshot month or flow date (mass-market retail, advised, investment-advisor and private
+  segments; values come from the warehouse).
+type: standard
+hierarchies:
+- unique_name: Client Segment
+  label: Client Segment
+  description: Segment Tier > Client Segment.
+  folder: Client Attributes
+  levels:
+  - unique_name: Segment Tier
+  - unique_name: Segment
+level_attributes:
+- unique_name: Segment Tier
+  label: Segment Tier
+  description: Mass Market, Advised, Private.
+  dataset: dim_client_segment
+  key_columns:
+  - segment_tier
+  name_column: segment_tier
+- unique_name: Segment
+  label: Segment
+  description: Client segment as of the month / flow.
+  dataset: dim_client_segment
+  key_columns:
+  - client_segment
+  name_column: client_segment
+  sort_column: segment_sort

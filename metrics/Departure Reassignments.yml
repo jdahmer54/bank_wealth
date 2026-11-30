@@ -1,0 +1,9 @@
+unique_name: Departure Reassignments
+object_type: metric
+label: Departure Reassignments
+description: Client reassignments caused by advisor departures.
+calculation_method: sum
+format: '#,##0'
+unrelated_dimensions_handling: repeat
+dataset: fact_advisor_assignment
+column: departure_reassignment_flag

@@ -1,0 +1,9 @@
+unique_name: Open Accounts
+object_type: metric
+label: Open Accounts
+description: Accounts currently open.
+calculation_method: sum
+format: '#,##0'
+unrelated_dimensions_handling: repeat
+dataset: dim_account
+column: is_open_flag

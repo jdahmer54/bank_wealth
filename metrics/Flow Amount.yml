@@ -1,0 +1,9 @@
+unique_name: Flow Amount
+object_type: metric
+label: Flow Amount
+description: Gross amount of asset flows (all types, unsigned).
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_asset_flow
+column: amount

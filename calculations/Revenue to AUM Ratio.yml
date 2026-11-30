@@ -1,0 +1,7 @@
+unique_name: Revenue to AUM Ratio
+object_type: metric_calc
+label: Revenue to AUM Ratio
+description: Total revenue divided by investable assets for the period (not annualized).
+expression: CASE WHEN ISEMPTY([Measures].[Investable Assets]) OR [Measures].[Investable Assets] = 0 THEN NULL ELSE [Measures].[Total
+  Revenue] / [Measures].[Investable Assets] END
+format: percent

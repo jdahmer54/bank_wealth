@@ -1,0 +1,9 @@
+unique_name: Total Revenue
+object_type: metric
+label: Total Revenue
+description: Fee-based + transactional + net interest revenue.
+calculation_method: sum
+format: $#,##0
+unrelated_dimensions_handling: repeat
+dataset: fact_client_month
+column: total_revenue

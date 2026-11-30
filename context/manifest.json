@@ -1,0 +1,192 @@
+{
+  "bundle": "cibc_wealth_growth",
+  "bundle_version": "1.0.0",
+  "generated_by": "use-case-bundle-generator 1.1.0",
+  "generated_on": "2026-11-19",
+  "customer": "CIBC",
+  "source_url": "https://www.cibc.com/en/about-cibc.html",
+  "vertical": "Banking / Wealth Management",
+  "use_case": "Mass Affluent & Private Wealth Growth (Imperial Service, Wood Gundy, Private Wealth)",
+  "warehouse": "databricks",
+  "target": {
+    "catalog": "se_library",
+    "schema": "wealth_growth",
+    "volume": "bundle_stage",
+    "warehouse_id": null,
+    "profile": null,
+    "smoke_tests": "literal se_library.wealth_growth names (SE-provided)",
+    "note": "warehouse_id/profile supplied at load time via load.sh flags"
+  },
+  "currency": "CAD",
+  "calendar": "CIBC fiscal year (Nov-Oct)",
+  "window": {
+    "snapshot_months": 36,
+    "start": "2023-11-01",
+    "end": "2026-10-31",
+    "current_month": "2026-10-01"
+  },
+  "generator_seed": 42,
+  "data_tier": 3,
+  "deterministic": true,
+  "use_cases_covered": [
+    "Imperial Service / Wood Gundy / Private Wealth net new assets",
+    "Retail-to-advice upgrade and under-served affluent",
+    "Advisor book economics (fee-based vs transactional) and departures"
+  ],
+  "use_cases_excluded": [
+    "U.S. Commercial Banking & Wealth (USD/FX)",
+    "Capital Markets",
+    "Personal Banking credit risk / mortgage renewals (different grain)",
+    "Digital acquisition funnel"
+  ],
+  "brief_nlqs": [
+    "Which regions had the highest net new assets in Imperial Service last quarter, and how does that compare year over year?",
+    "How many personal banking clients crossed $250K in investable assets this fiscal year but still have no dedicated advisor?",
+    "What's the fee-based vs. transactional revenue mix by advisor tenure band over the trailing 12 months?",
+    "What's the AUM retention rate for clients whose advisor left in the last 18 months?",
+    "Which product holdings best predict a Retail client moving up to an advised wealth segment?",
+    "Why did total AUM fall in April 2025: market movement or client outflows?",
+    "Which Wood Gundy office lost the most assets to departing advisors this fiscal year?",
+    "How did RRSP-season contributions compare year over year?",
+    "What are total AUM and revenue by business line at the latest month-end?"
+  ],
+  "engineered_narratives": [
+    "GTA Imperial Service NNA outperformance (+82% FY26 Q4 vs FY25 Q4)",
+    "Prairies NNA lag",
+    "FY26 windfall cohort -> 612 Retail clients crossed $250K with no advisor (62% Digital-First)",
+    "Advisor tenure -> fee-based revenue share gradient (87% -> 55%)",
+    "Advisor-departure leakage: 63% AUM retention",
+    "Montreal Wood Gundy departure wave (6 IAs, Mar 2026)",
+    "Managed Portfolio + Premium Travel card predicts upgrade (17.3% vs ~5.4%)",
+    "April 2025 market drawdown (-$805M market change)",
+    "RRSP/TFSA seasonality",
+    "Emergent: Greater Vancouver IS NNA dip from departures"
+  ],
+  "tables": [
+    {
+      "name": "dim_date",
+      "rows": 1096,
+      "kind": "dimension",
+      "primary_key": [
+        "date_key"
+      ]
+    },
+    {
+      "name": "dim_region",
+      "rows": 11,
+      "kind": "dimension",
+      "primary_key": [
+        "region_id"
+      ]
+    },
+    {
+      "name": "dim_branch",
+      "rows": 47,
+      "kind": "dimension",
+      "primary_key": [
+        "branch_id"
+      ]
+    },
+    {
+      "name": "dim_advisor",
+      "rows": 375,
+      "kind": "dimension",
+      "primary_key": [
+        "advisor_id"
+      ]
+    },
+    {
+      "name": "dim_product",
+      "rows": 16,
+      "kind": "dimension",
+      "primary_key": [
+        "product_id"
+      ]
+    },
+    {
+      "name": "dim_flow_type",
+      "rows": 5,
+      "kind": "dimension",
+      "primary_key": [
+        "flow_type_id"
+      ]
+    },
+    {
+      "name": "dim_client",
+      "rows": 23000,
+      "kind": "dimension",
+      "primary_key": [
+        "client_id"
+      ]
+    },
+    {
+      "name": "dim_account",
+      "rows": 137796,
+      "kind": "dimension",
+      "primary_key": [
+        "account_id"
+      ]
+    },
+    {
+      "name": "fact_client_month",
+      "rows": 774166,
+      "kind": "fact",
+      "primary_key": [
+        "snapshot_date_key",
+        "client_id"
+      ]
+    },
+    {
+      "name": "fact_asset_flow",
+      "rows": 339187,
+      "kind": "fact",
+      "primary_key": [
+        "flow_id"
+      ]
+    },
+    {
+      "name": "fact_advisor_assignment",
+      "rows": 10766,
+      "kind": "fact",
+      "primary_key": [
+        "assignment_id"
+      ]
+    }
+  ],
+  "files": [
+    "README.md",
+    "use_case.md",
+    "erd.mmd",
+    "data_profile.yaml",
+    "manifest.json",
+    "bundle.yaml",
+    "nlq_smoke_tests.sql",
+    "load.sh",
+    "databricks/01_setup.sql",
+    "databricks/02_ddl.sql",
+    "databricks/03_copy.sql",
+    "databricks/04_validate.sql",
+    "data/generate.py",
+    "data/_config.py",
+    "data/_dims.py",
+    "data/_facts.py",
+    "data/_utils.py",
+    "data/dim_date.csv",
+    "data/dim_region.csv",
+    "data/dim_branch.csv",
+    "data/dim_advisor.csv",
+    "data/dim_product.csv",
+    "data/dim_flow_type.csv",
+    "data/dim_client.csv",
+    "data/dim_account.csv",
+    "data/fact_client_month.csv",
+    "data/fact_asset_flow.csv",
+    "data/fact_advisor_assignment.csv"
+  ],
+  "validation": {
+    "local_duckdb": "passed",
+    "fk_orphans": 0,
+    "flow_snapshot_nna_max_abs_diff": 0.14,
+    "warehouse_load": "not yet run (requires SE warehouse_id)"
+  }
+}

@@ -1,0 +1,7 @@
+unique_name: Fee Based Revenue Share
+object_type: metric_calc
+label: Fee Based Revenue Share
+description: Fee-based revenue as a share of fee-based + transactional revenue (pricing-model mix).
+expression: CASE WHEN ISEMPTY([Measures].[Fee Based Revenue]) THEN NULL ELSE [Measures].[Fee Based Revenue] / ([Measures].[Fee
+  Based Revenue] + [Measures].[Transactional Revenue]) END
+format: percent
